@@ -26,7 +26,7 @@ window.WEDDING = {
   },
 
   // media: a muted looping video (no audio track) or an image, from assets/media/
-  // icon: used when an event has no media yet (the Baraat, until its video is added)
+  // icon: used only if an event has no media
   events: [
     { id: "mehendi",   name: "Mehendi & Lade",            day: "Sun, 17 Jan 2027", time: "5:00 PM onwards",  start: "2027-01-17T17:00:00+05:30", hours: 3,   video: "mehendi",
       blurb: "Henna, songs and the first colours of the celebration." },
@@ -38,7 +38,7 @@ window.WEDDING = {
       blurb: "Games, stalls, cotton candy and a whole lot of fun." },
     { id: "engagement",name: "Tunes of Love",             sub: "Engagement Celebration", day: "Mon, 18 Jan 2027", time: "8:00 PM onwards", start: "2027-01-18T20:00:00+05:30", hours: 3, video: "ring",
       blurb: "Rings, promises and an evening of music." },
-    { id: "baraat",    name: "Sehra Bandhan & Baraat",    day: "Tue, 19 Jan 2027", time: "11:00 AM",         start: "2027-01-19T11:00:00+05:30", hours: 3,   icon: "baraat",
+    { id: "baraat",    name: "Sehra Bandhan & Baraat",    day: "Tue, 19 Jan 2027", time: "11:00 AM",         start: "2027-01-19T11:00:00+05:30", hours: 3,   video: "baraat",
       blurb: "The sehra is tied and the baraat dances its way in." },
     { id: "pheras",    name: "Wedding Rituals & Pheras",  day: "Tue, 19 Jan 2027", time: "2:50 PM",          start: "2027-01-19T14:50:00+05:30", hours: 3,   video: "pheras", main: true,
       blurb: "Seven vows around the sacred fire." },
