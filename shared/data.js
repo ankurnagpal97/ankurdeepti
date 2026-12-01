@@ -62,6 +62,6 @@ window.WEDDING = {
 
   // RSVP: paste the Google Apps Script web-app URL here (see rsvp-google-sheet/SETUP.md).
   // Until it's set, the form works in preview mode and nothing is saved.
-  rsvpEndpoint: "",
+  rsvpEndpoint: "https://script.google.com/macros/s/AKfycbzGh0JxhRbQ0y-eGENvGjv1cqJ9HFGnXradcCE9YHWCmoqMGojlerZZxQ4oWIfC2yI/exec",
   rsvpBy: "",   // e.g. "Kindly respond by 31 December 2026" (shown only when filled in)
 };
