@@ -3,7 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ankur & Deepti · Choose a Design</title>
+<title>Ankur & Deepti · Wedding Invitation</title>
+<meta name="description" content="Ankur weds Deepti · Tuesday, 19 January 2027 · Luxe Nimantrana, Nagpur">
+<meta property="og:title" content="Ankur & Deepti · Wedding Invitation">
+<meta property="og:description" content="Tuesday, 19 January 2027 · Luxe Nimantrana, Nagpur">
+<meta property="og:image" content="https://ankurdeepti.com/assets/media/gate.jpg">
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -36,11 +40,11 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:0 16px 40px}
 <body>
 <header>
   <small>Ankur &amp; Deepti · 19 January 2027</small>
-  <h1>One invitation, <i>four</i> moods</h1>
-  <p>The same Midnight Garden invitation in four colour schemes. Hover to see it opened, then tap to try one.</p>
+  <h1>You're <i>invited</i></h1>
+  <p>Pick the colours you love and tap to open our invitation.</p>
 </header>
 <main class="grid" id="grid"></main>
-<footer>All designs share one set of details (shared/data.js) and one RSVP sheet.</footer>
+<footer>Ankur &amp; Deepti · Tuesday, 19 January 2027 · Luxe Nimantrana, Nagpur</footer>
 <script>
 const D = [
   [1, "Midnight Sapphire", "Indigo night, glowing gold and rose: the original."],
@@ -51,7 +55,7 @@ const D = [
 document.getElementById("grid").innerHTML = D.map(([n, name, desc]) => `
   <a class="d" href="${n}/"><div class="phone"><div class="screen">
     <img src="assets/previews/${n}-intro.jpg" alt="${name} preview" loading="lazy"><img class="intro" src="assets/previews/${n}.jpg" alt="" loading="lazy">
-  </div></div><div class="meta"><b>${name}</b><span>${desc}</span><em>Open design ${n} →</em></div></a>`).join("");
+  </div></div><div class="meta"><b>${name}</b><span>${desc}</span><em>Open invitation →</em></div></a>`).join("");
 </script>
 </body>
 </html>
