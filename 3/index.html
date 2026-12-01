@@ -136,8 +136,6 @@ h2{font:400 clamp(36px,6vw,58px)/1.1 'Italiana',serif;color:var(--head);margin:1
 /* hero: the Ganesha gate */
 .hero{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;position:relative;overflow:hidden;padding:0;text-align:center}
 .hero video{position:absolute;left:0;right:0;top:0;width:100%;height:80%;object-fit:cover;object-position:50% 30%}
-#gateloop{opacity:0;transition:opacity .35s}
-#gateloop.on{opacity:1}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(var(--hero-top),transparent 22%,transparent 40%,var(--hero-mid) 64%,var(--bg) 80%)}
 .hero .in-hero{position:relative;z-index:2;padding:0 20px 90px}
 .hero .dev{font:600 17px 'Noto Serif Devanagari',serif;color:var(--gold2);opacity:.9}
@@ -266,7 +264,6 @@ footer{text-align:center;color:var(--foot);font-size:13.5px;padding:0 20px 50px}
 <main>
   <section class="hero">
     <video id="gate" muted playsinline preload="auto" data-manual aria-hidden="true"></video>
-    <video id="gateloop" muted loop playsinline preload="auto" aria-hidden="true"></video>
     <div class="in-hero">
       <div class="dev" id="h-inv"></div>
       <div class="names script glow" id="h-g"></div>
@@ -424,12 +421,10 @@ function sparks(n) { const C = css("--sparks").split(",").map(s => s.trim());
     const c = C[i % C.length]; p.style.background = c; p.style.boxShadow = `0 0 10px ${c}`; p.style.setProperty("--dx", (Math.random() * 160 - 80) + "px");
     p.style.setProperty("--r", (Math.random() * 600 - 300) + "deg"); p.style.animationDuration = 4 + Math.random() * 4 + "s";
     p.style.animationDelay = Math.random() * 2 + "s"; document.body.appendChild(p); setTimeout(() => p.remove(), 10000); } }
-// after the opening plays once, its last 1.5 s loop seamlessly (gate-loop.mp4 = that stretch reversed, then forwards)
-const gateLoop = $("gateloop"); gateLoop.src = INV.media("gate-loop.mp4"); gateLoop.poster = INV.media("gate.jpg");
-gate.addEventListener("ended", () => { gateLoop.currentTime = 0; gateLoop.play().catch(() => {}); gateLoop.classList.add("on"); });
+// the opening plays once and then rests on its final frame (no loop)
 $("open").onclick = () => {
   $("doors").classList.add("open"); INV.startMusic();
-  gateLoop.classList.remove("on"); gate.currentTime = 0; gate.play().catch(() => {}); sparks(40);
+  gate.currentTime = 0; gate.play().catch(() => {}); sparks(40);
   setTimeout(() => { $("doors").classList.add("gone"); document.body.style.overflow = ""; layoutStem(); }, 2500);
 };
 INV.observe(); INV.music($("music"));
