@@ -129,6 +129,7 @@ h2{font:400 clamp(36px,6vw,58px)/1.1 'Italiana',serif;color:var(--head);margin:1
 .seal .names{font-size:clamp(44px,12vw,92px);line-height:1.05;margin:12px 0 6px;color:var(--door-text);text-shadow:0 0 18px var(--glow1),0 0 46px var(--glow2)}
 .seal .names span{display:inline-block}
 .seal .hint{color:var(--door-hint)}
+.seal .sdate{font:700 14px 'Quicksand';letter-spacing:.16em;text-transform:uppercase;color:var(--door-text)}
 .medal{width:140px;height:140px;margin:26px auto 16px;border-radius:50%;display:grid;place-items:center;cursor:pointer;border:0;
   background:radial-gradient(circle at 35% 30%,#fff3c4,#d9b865 45%,#9c7428 100%);box-shadow:0 0 0 6px rgba(247,227,166,.18),0 0 60px var(--glow1);
   color:var(--medal-ink);font:400 44px/1 'Parisienne';animation:breathe 2.6s ease-in-out infinite}
@@ -144,7 +145,8 @@ h2{font:400 clamp(36px,6vw,58px)/1.1 'Italiana',serif;color:var(--head);margin:1
 .hero .dev{font:600 17px 'Noto Serif Devanagari',serif;color:var(--gold2);opacity:.9}
 .hero .names{font-size:clamp(56px,11vw,118px);line-height:1;margin:6px 0 0}
 .hero .and{font:400 16px 'Italiana';letter-spacing:.45em;color:var(--gold);margin:4px 0}
-.hero .date{font:400 14.5px 'Italiana';letter-spacing:.34em;margin-top:16px;color:var(--txt)}
+.hero .date{font:700 15.5px 'Quicksand';letter-spacing:.14em;margin-top:16px;color:var(--gold2)}
+.hero .date span{font-weight:600}
 @media (min-width:900px){.hero video{height:72%}.hero::after{background:linear-gradient(var(--hero-top),transparent 22%,transparent 42%,var(--hero-mid) 58%,var(--bg) 70%)}
   .hero .names{font-size:clamp(56px,7.4vw,104px)}.hero .in-hero{padding-bottom:64px}}
 
@@ -170,13 +172,14 @@ h2{font:400 clamp(36px,6vw,58px)/1.1 'Italiana',serif;color:var(--head);margin:1
 .bloom:nth-child(2) svg{animation-delay:-1.5s}.bloom:nth-child(3) svg{animation-delay:-3s}.bloom:nth-child(4) svg{animation-delay:-4.5s}
 @keyframes bloom{50%{transform:rotate(8deg) scale(1.05)}}
 .bloom b{position:relative;font:400 clamp(32px,6.5vw,50px)/1 'Italiana';color:var(--bloom-num);text-shadow:0 0 18px var(--glow2)}
+.dmeta{font-weight:700;color:var(--gold2);letter-spacing:.04em}
 .bloom span{position:relative;font:600 11px 'Quicksand';letter-spacing:.16em;text-transform:uppercase;color:var(--bloom-label)}
 
 /* vine of events */
 .vine{position:relative;max-width:980px;margin:40px auto 0}
 .vine .stem{position:absolute;left:50%;top:0;bottom:0;width:60px;margin-left:-30px;pointer-events:none;overflow:visible}
 .vine .stem path{fill:none;stroke:var(--gold);stroke-width:2;stroke-linecap:round;filter:drop-shadow(0 0 5px var(--glow1))}
-.dayl{position:relative;z-index:2;display:inline-block;margin:24px 0;padding:8px 20px;border-radius:999px;background:var(--bg2);border:1px solid var(--line);font:400 14px 'Italiana';letter-spacing:.28em;text-transform:uppercase;color:var(--gold2)}
+.dayl{position:relative;z-index:2;display:inline-block;margin:24px 0;padding:9px 22px;border-radius:999px;background:var(--bg2);border:1.5px solid var(--gold);font:700 14px 'Quicksand';letter-spacing:.16em;text-transform:uppercase;color:var(--gold2);box-shadow:0 0 18px var(--glow2)}
 .ev{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center;margin:26px 0;text-align:left}
 .ev .leafdot{position:absolute;left:50%;top:50%;width:24px;height:24px;margin:-12px;border-radius:50% 0;transform:rotate(45deg);background:linear-gradient(135deg,#f7e3a6,#c99a45);box-shadow:0 0 0 6px var(--bg),0 0 22px var(--glow1)}
 .ev:nth-of-type(even) .m{order:2}
@@ -188,7 +191,7 @@ h2{font:400 clamp(36px,6vw,58px)/1.1 'Italiana',serif;color:var(--head);margin:1
 .ev .m.wc .ic{position:relative;stroke-width:1.8;filter:drop-shadow(0 0 16px var(--glow1))}
 .ev h3{font:400 30px/1.15 'Italiana';color:var(--head);margin:4px 0}
 .ev .sub{font:400 24px 'Parisienne';color:var(--rose)}
-.ev .when{font:600 13px 'Quicksand';letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.ev .when{font:700 14px 'Quicksand';letter-spacing:.1em;text-transform:uppercase;color:var(--gold2)}
 .ev p{margin:6px 0 10px;color:var(--muted)}
 .ev a{color:var(--gold2);font-weight:600;font-size:14px;text-decoration:none;border-bottom:1px solid var(--line)}
 @media (max-width:760px){
@@ -225,7 +228,7 @@ h2{font:400 clamp(36px,6vw,58px)/1.1 'Italiana',serif;color:var(--head);margin:1
 .rsvp-check{padding:12px 14px;border-radius:18px;border:1px solid var(--field-border);background:var(--field);transition:.25s}
 .rsvp-check:has(input:checked){border-color:var(--line);background:var(--checked)}
 .rsvp-box{border-radius:50%;border:1px solid var(--gold);color:var(--gold2)}
-.rsvp-ev b{font-weight:600;color:var(--head)}.rsvp-ev small{color:var(--muted)}
+.rsvp-ev b{font-weight:600;color:var(--head)}.rsvp-ev small{color:var(--txt);font-weight:600;opacity:.85}
 .rsvp-submit{justify-self:center;padding:15px 42px;border:0;border-radius:999px;background:linear-gradient(135deg,var(--btn1),var(--btn2));color:var(--btn-ink);font:600 15px 'Quicksand';letter-spacing:.08em;box-shadow:0 0 34px var(--glow2)}
 .rsvp-status{text-align:center;color:var(--gold2);font-weight:600}.rsvp-status.err{color:#e0675a}
 .rsvp-by{text-align:center;color:var(--muted);margin:0}
@@ -258,7 +261,7 @@ footer{text-align:center;color:var(--foot);font-size:13.5px;padding:0 20px 50px}
     <div class="dev" id="d-inv"></div>
     <div class="cap" style="margin-top:18px">The wedding of</div>
     <div class="names script" id="d-names"></div>
-    <div class="cap" id="d-date"></div>
+    <div class="sdate" id="d-date"></div>
     <button class="medal" id="open" aria-label="Open the invitation">A&amp;D</button>
     <div class="cap hint">Tap the seal to open</div>
   </div>
@@ -289,7 +292,7 @@ footer{text-align:center;color:var(--foot);font-size:13.5px;padding:0 20px 50px}
 
   <section class="sec">
     <div class="wrap" data-reveal>
-      <div class="cap">Counting down to forever</div><h2 id="c-date"></h2><p class="lead" id="c-meta"></p>
+      <div class="cap">Counting down to forever</div><h2 id="c-date"></h2><p class="lead dmeta" id="c-meta"></p>
       <div class="count" id="count"></div>
       <p class="lead" style="font-style:italic" id="c-note"></p>
       <div class="actions" style="justify-content:center;margin-top:22px"><a class="btn solid" id="cal" target="_blank" rel="noopener"></a><button class="btn" id="ics"></button></div>
