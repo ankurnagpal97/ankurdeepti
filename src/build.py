@@ -28,7 +28,7 @@ def main():
             raise SystemExit(f"theme {t['name']} is missing: {missing}")
         page = (tpl.replace("{{THEME_VARS}}", "\n".join(f"  {k}:{v};" for k, v in t["vars"].items()))
                    .replace("{{THEME_NAME}}", t["name"]).replace("{{THEME_COLOR}}", t["theme_color"])
-                   .replace("{{EVENTS_TITLE}}", t["events_title"]).replace("{{DESIGN}}", t["name"]).replace("{{BASE}}", "../"))
+                   .replace("{{EVENTS_TITLE}}", t["events_title"]).replace("{{DESIGN}}", t["name"]).replace("{{BASE}}", "../").replace("{{PAGE_URL}}", f"https://ankurdeepti.com/{t['slug']}/"))
         os.makedirs(os.path.join(ROOT, t["slug"]), exist_ok=True)
         open(os.path.join(ROOT, t["slug"], "index.html"), "w").write(page)
         print(f"wrote {t['slug']}/index.html  ({t['name']})")
