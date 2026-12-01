@@ -26,15 +26,15 @@ window.WEDDING = {
   },
 
   // media: a muted looping video (no audio track) or an image, from assets/media/
-  // icon: used when an event has no media
+  // icon: used when an event has no media yet (the Baraat, until its video is added)
   events: [
-    { id: "mehendi",   name: "Mehendi & Lade",            day: "Sun, 17 Jan 2027", time: "5:00 PM onwards",  start: "2027-01-17T17:00:00+05:30", hours: 3,   icon: "mehendi",
+    { id: "mehendi",   name: "Mehendi & Lade",            day: "Sun, 17 Jan 2027", time: "5:00 PM onwards",  start: "2027-01-17T17:00:00+05:30", hours: 3,   video: "mehendi",
       blurb: "Henna, songs and the first colours of the celebration." },
-    { id: "dj",        name: "DJ & Pajama Party",         day: "Sun, 17 Jan 2027", time: "9:00 PM onwards",  start: "2027-01-17T21:00:00+05:30", hours: 3,   icon: "dj",
+    { id: "dj",        name: "DJ & Pajama Party",         day: "Sun, 17 Jan 2027", time: "9:00 PM onwards",  start: "2027-01-17T21:00:00+05:30", hours: 3,   video: "dj",
       blurb: "Comfy clothes, loud music and dancing till late." },
     { id: "janeu",     name: "Thread Ceremony",           sub: "Ankur's Janeu Ceremony", day: "Mon, 18 Jan 2027", time: "10:00 AM onwards", start: "2027-01-18T10:00:00+05:30", hours: 2, video: "janeu",
       blurb: "A sacred thread, ancient mantras and the blessings of elders." },
-    { id: "carnival",  name: "Carnival Blast",            day: "Mon, 18 Jan 2027", time: "2:00 PM onwards",  start: "2027-01-18T14:00:00+05:30", hours: 4,   image: "carnival",
+    { id: "carnival",  name: "Carnival Blast",            day: "Mon, 18 Jan 2027", time: "2:00 PM onwards",  start: "2027-01-18T14:00:00+05:30", hours: 4,   video: "carnival",
       blurb: "Games, stalls, cotton candy and a whole lot of fun." },
     { id: "engagement",name: "Tunes of Love",             sub: "Engagement Celebration", day: "Mon, 18 Jan 2027", time: "8:00 PM onwards", start: "2027-01-18T20:00:00+05:30", hours: 3, video: "ring",
       blurb: "Rings, promises and an evening of music." },
