@@ -166,7 +166,7 @@
       const payload = { name: f.name.value.trim(), phone: f.phone.value.trim(), attending: f.attending.value,
         guests: accepting ? f.guests.value : "0", events: accepting ? picked.join(", ") : "", message: f.message.value.trim(),
         design: opts.design || document.body.dataset.design || "" };
-      const btn = f.querySelector(".rsvp-submit"); btn.disabled = true; status.textContent = "Sending…";
+      const btn = f.querySelector(".rsvp-submit"); btn.disabled = true; status.textContent = "Sending your RSVP… this can take a few seconds.";
       try {
         if (W.rsvpEndpoint) {
           await fetch(W.rsvpEndpoint, { method: "POST", mode: "no-cors", body: new URLSearchParams(payload) });
