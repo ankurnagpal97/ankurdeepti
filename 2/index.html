@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ankur & Deepti · Midnight Mehfil</title>
+<meta name="description" content="Ankur weds Deepti · Tuesday, 19 January 2027 · Luxe Nimantrana, Nagpur">
+<meta name="theme-color" content="#0b0920">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Jost:wght@300;400;500&family=Pinyon+Script&family=Noto+Serif+Devanagari:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/base.css">
+<style>
+:root{--night:#0b0920;--night2:#160f33;--plum:#2a1446;--gold:#e7c77d;--gold2:#f7e3a6;--amber:#ffb45c;--txt:#e9e3f5;--muted:#a79fc0;--glass:rgba(255,255,255,.06);--line:rgba(231,199,125,.28)}
+body{background:var(--night);color:var(--txt);font:300 17px/1.7 'Jost',system-ui,sans-serif}
+#sky{position:fixed;inset:0;z-index:0;width:100%;height:100%;background:radial-gradient(ellipse at 50% 120%,#3a1d5c 0,var(--plum) 25%,var(--night2) 55%,var(--night) 100%)}
+main{position:relative;z-index:1}
+.glow{color:var(--gold2);text-shadow:0 0 18px rgba(255,200,110,.55),0 0 50px rgba(255,180,90,.25)}
+.script{font-family:'Pinyon Script',cursive;font-weight:400}
+.cap{font:400 12px/1.5 'Cinzel',serif;letter-spacing:.38em;text-transform:uppercase;color:var(--gold)}
+h2{font:400 clamp(30px,5.4vw,50px)/1.15 'Cinzel',serif;letter-spacing:.06em;margin:12px 0 8px;color:#fff}
+.sec{padding:clamp(80px,12vw,140px) 20px;text-align:center;position:relative}
+.wrap{max-width:1100px;margin:0 auto}
+.lead{max-width:580px;margin:0 auto;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 26px;border-radius:999px;border:1px solid var(--line);background:var(--glass);backdrop-filter:blur(10px);
+  color:var(--gold2);font:400 12px/1 'Cinzel',serif;letter-spacing:.22em;text-transform:uppercase;text-decoration:none;transition:.35s}
+.btn:hover{border-color:var(--gold);box-shadow:0 0 24px rgba(231,199,125,.35)}
+.btn.solid{background:linear-gradient(135deg,#f7e3a6,#d7a84e);color:#1c1030;border:0;box-shadow:0 0 30px rgba(247,227,166,.35)}
+.btn .ic{font-size:17px}
+.glass{background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.025));border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:28px}
+
+/* lanterns */
+.lantern{position:fixed;bottom:-120px;z-index:0;pointer-events:none;width:var(--s,34px);aspect-ratio:3/4;border-radius:40% 40% 30% 30%;
+  background:radial-gradient(circle at 50% 60%,#fff2c4 0,#ffc169 30%,#e8742c 75%,#a8411b 100%);box-shadow:0 0 30px 8px rgba(255,170,80,.45);
+  animation:rise var(--t,18s) linear var(--d,0s) infinite;opacity:.9}
+.lantern::after{content:"";position:absolute;left:30%;right:30%;bottom:-5px;height:6px;border-radius:2px;background:#5a2a12}
+@keyframes rise{0%{transform:translate(0,0) rotate(-3deg)}50%{transform:translate(var(--x,30px),-60vh) rotate(4deg)}100%{transform:translate(calc(var(--x,30px)*-.5),-125vh) rotate(-2deg);opacity:0}}
+
+/* intro */
+.intro{position:fixed;inset:0;z-index:60;display:grid;place-items:center;text-align:center;padding:24px;background:radial-gradient(ellipse at 50% 100%,#2a1446,#0b0920 70%);transition:opacity 1.4s,visibility 1.4s}
+.intro.gone{opacity:0;visibility:hidden}
+.intro .dev{font:500 18px 'Noto Serif Devanagari',serif;color:var(--gold2);opacity:.9}
+.intro .names{font-size:clamp(64px,15vw,120px);line-height:1;margin:20px 0 6px}
+.intro .hint{color:var(--muted);margin-top:26px;font-size:15px}
+.big-lantern{width:92px;height:122px;margin:34px auto 0;border:0;cursor:pointer;display:block;border-radius:42% 42% 30% 30%;position:relative;
+  background:radial-gradient(circle at 50% 62%,#fff8dc 0,#ffcf7a 26%,#f08a3a 70%,#b24d1e 100%);box-shadow:0 0 0 0 rgba(255,180,90,.6),0 0 60px 14px rgba(255,170,80,.45);
+  animation:flick 2.2s ease-in-out infinite;transition:transform 2.6s cubic-bezier(.5,0,.2,1),opacity 2.6s}
+.big-lantern::before{content:"";position:absolute;left:28%;right:28%;top:-8px;height:10px;border-radius:3px;background:#6b3415}
+.big-lantern::after{content:"";position:absolute;left:24%;right:24%;bottom:-8px;height:10px;border-radius:3px;background:#6b3415}
+@keyframes flick{50%{box-shadow:0 0 0 18px rgba(255,180,90,0),0 0 80px 22px rgba(255,170,80,.55)}}
+.intro.lit .big-lantern{transform:translateY(-70vh) scale(.6);opacity:0}
+
+/* hero */
+.hero{min-height:100svh;display:grid;place-items:center;text-align:center;padding:90px 20px}
+.moon{position:relative;width:min(78vw,430px);aspect-ratio:1;margin:0 auto 34px;border-radius:50%;overflow:hidden;
+  box-shadow:0 0 0 1px var(--line),0 0 0 14px rgba(231,199,125,.05),0 0 0 15px var(--line),0 0 120px 30px rgba(255,200,120,.22)}
+.moon video{width:100%;height:100%;object-fit:cover}
+.moon::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 0 60px 20px rgba(11,9,32,.65)}
+.hero .names{font-size:clamp(62px,13vw,128px);line-height:.95;margin:0}
+.hero .amp{font:400 16px 'Cinzel';letter-spacing:.5em;color:var(--gold);margin:8px 0}
+.hero .date{font:400 14px 'Cinzel';letter-spacing:.4em;color:var(--txt);margin-top:18px}
+
+/* families */
+.fam{max-width:860px;margin:0 auto;padding:clamp(36px,6vw,64px) clamp(22px,5vw,60px)}
+.fam .dev{font:500 20px 'Noto Serif Devanagari',serif;color:var(--gold2)}
+.bless{margin:6px 0 0;color:var(--txt)}
+.pair{display:grid;grid-template-columns:1fr 1px 1fr;gap:30px;margin:36px 0 28px;align-items:center}
+.pair .sep{height:100%;background:linear-gradient(transparent,var(--line),transparent)}
+.pair .names{font-size:clamp(50px,8vw,70px);line-height:1}
+.pair small{display:block;color:var(--muted);font-size:15px;line-height:1.5}
+@media (max-width:620px){.pair{grid-template-columns:1fr}.pair .sep{height:1px;width:60%;margin:0 auto;background:linear-gradient(90deg,transparent,var(--line),transparent)}}
+
+/* countdown */
+.count{display:flex;justify-content:center;align-items:flex-start;gap:clamp(6px,2.4vw,22px);margin:34px 0 8px}
+.count .u b{display:block;font:300 clamp(46px,11vw,104px)/1 'Jost';letter-spacing:-.02em;color:#fff;font-variant-numeric:tabular-nums;text-shadow:0 0 30px rgba(247,227,166,.35)}
+.count .u span{font:400 10.5px 'Cinzel';letter-spacing:.3em;color:var(--gold)}
+.count .dot{font:200 clamp(40px,9vw,90px)/1 'Jost';color:var(--gold);opacity:.5;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:.1}}
+
+/* film strip of events */
+.strip-head{display:flex;align-items:end;justify-content:space-between;gap:20px;max-width:1240px;margin:0 auto 26px;padding:0 20px;text-align:left}
+.arrows{display:flex;gap:10px}
+.arrows button{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--glass);color:var(--gold2);font-size:20px}
+.strip{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px max(20px,calc((100vw - 1240px)/2 + 20px)) 30px;scrollbar-width:none}
+.strip::-webkit-scrollbar{display:none}
+.film{flex:none;width:min(84vw,400px);aspect-ratio:4/5.6;scroll-snap-align:center;position:relative;border-radius:26px;overflow:hidden;text-align:left;
+  box-shadow:0 30px 60px -30px rgba(0,0,0,.8);border:1px solid rgba(255,255,255,.1);transform:translateZ(0)}
+.film>video,.film>img,.film .aur{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s}
+.film:hover>video,.film:hover>img{transform:scale(1.05)}
+.film::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,9,32,.15) 0,transparent 30%,rgba(11,9,32,.6) 62%,rgba(11,9,32,.95))}
+.film .aur{background:radial-gradient(circle at 30% 20%,var(--c1),transparent 55%),radial-gradient(circle at 80% 70%,var(--c2),transparent 55%),linear-gradient(160deg,#1d1240,#0b0920);
+  display:grid;place-items:center;color:var(--gold2);font-size:120px;animation:aur 9s ease-in-out infinite alternate}
+.film .aur .ic{stroke-width:1.6;filter:drop-shadow(0 0 22px rgba(247,227,166,.6));margin-bottom:30%}
+@keyframes aur{to{filter:hue-rotate(28deg) brightness(1.12)}}
+.film .info{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:24px}
+.film .num{position:absolute;top:18px;left:22px;z-index:2;font:400 13px 'Cinzel';letter-spacing:.2em;color:var(--gold2)}
+.film h3{font:400 25px/1.2 'Cinzel';color:#fff;margin:6px 0 2px;letter-spacing:.03em}
+.film .sub{color:var(--gold2);font-size:15px}
+.film .meta{font-size:14.5px;color:var(--txt);opacity:.9;margin-top:8px;display:flex;flex-wrap:wrap;gap:6px 14px}
+.film .meta span{display:inline-flex;align-items:center;gap:6px}
+.film .meta .ic{color:var(--gold)}
+.film a{position:absolute;top:14px;right:14px;z-index:2;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:rgba(11,9,32,.45);backdrop-filter:blur(6px);color:var(--gold2);border:1px solid var(--line);font-size:17px}
+
+/* reception */
+.rec{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,70px);align-items:center;text-align:left;max-width:1100px;margin:0 auto}
+@media (max-width:820px){.rec{grid-template-columns:1fr;text-align:center}}
+.rec .vid{border-radius:220px 220px 28px 28px;overflow:hidden;aspect-ratio:4/5;box-shadow:0 0 0 1px var(--line),0 0 90px rgba(255,190,110,.2)}
+.rec video{width:100%;height:100%;object-fit:cover}
+.rec h2{font:400 clamp(56px,9vw,92px)/1 'Pinyon Script';letter-spacing:0;color:var(--gold2)}
+.rec .meta{font:400 13px 'Cinzel';letter-spacing:.24em;color:var(--txt);margin:14px 0}
+
+/* venue */
+.venue{display:grid;grid-template-columns:1.2fr 1fr;gap:0;max-width:1100px;margin:0 auto;overflow:hidden;text-align:left}
+@media (max-width:820px){.venue{grid-template-columns:1fr;text-align:center}}
+.venue iframe{width:100%;height:100%;min-height:380px;border:0;filter:invert(.9) hue-rotate(200deg) saturate(.6) brightness(.95) contrast(.9)}
+.venue .txt{padding:clamp(30px,5vw,56px)}
+.venue h3{font:400 32px 'Cinzel';color:#fff;margin:10px 0}
+.venue .addr{color:var(--muted);margin:0 0 24px}
+.actions{display:flex;flex-wrap:wrap;gap:12px}
+@media (max-width:820px){.actions{justify-content:center}}
+
+/* RSVP */
+.rsvp{max-width:820px;margin:0 auto;padding:clamp(30px,6vw,60px) clamp(20px,5vw,56px)}
+.rsvp-field span,.rsvp-attend legend,.rsvp-events legend{font:400 11.5px 'Cinzel';letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
+.rsvp-field i{text-transform:none;letter-spacing:0}
+.rsvp-field input,.rsvp-field textarea{border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);border-radius:14px;padding:13px 15px;color:#fff;outline:none;transition:.3s}
+.rsvp-field input::placeholder,.rsvp-field textarea::placeholder{color:#7d7598}
+.rsvp-field input:focus,.rsvp-field textarea:focus{border-color:var(--gold);box-shadow:0 0 0 4px rgba(231,199,125,.12)}
+.rsvp-pill span{padding:11px 20px;border-radius:999px;border:1px solid rgba(255,255,255,.16);color:var(--txt);transition:.3s}
+.rsvp-pill input:checked+span{background:linear-gradient(135deg,#f7e3a6,#d7a84e);color:#1c1030;border-color:transparent;box-shadow:0 0 20px rgba(247,227,166,.35)}
+.rsvp-stepper{border:1px solid rgba(255,255,255,.16);border-radius:14px;overflow:hidden;width:max-content}
+.rsvp-stepper button{width:46px;height:46px;border:0;background:rgba(255,255,255,.06);color:var(--gold2);font-size:22px}
+.rsvp-stepper input{border:0!important;border-radius:0!important;background:transparent!important;font-weight:500}
+.rsvp-check{padding:12px 14px;border-radius:14px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.03);transition:.25s}
+.rsvp-check:has(input:checked){border-color:var(--line);background:rgba(231,199,125,.08)}
+.rsvp-box{border-radius:6px;border:1px solid var(--gold);color:var(--gold2)}
+.rsvp-ev b{font-weight:500;color:#fff}.rsvp-ev small{color:var(--muted)}
+.rsvp-submit{justify-self:center;padding:16px 42px;border:0;border-radius:999px;background:linear-gradient(135deg,#f7e3a6,#d7a84e);color:#1c1030;font:600 12.5px 'Cinzel';letter-spacing:.22em;text-transform:uppercase;box-shadow:0 0 34px rgba(247,227,166,.35)}
+.rsvp-status{text-align:center;color:var(--gold2)}.rsvp-status.err{color:#ff9a8a}
+.rsvp-by{text-align:center;color:var(--muted);margin:0}
+
+/* closing */
+.closing .names{font-size:clamp(66px,14vw,120px);line-height:1;margin:10px 0}
+.closing .regards{margin-top:26px;color:var(--muted)}.closing .regards b{display:block;font:400 22px 'Cinzel';color:#fff;letter-spacing:.06em;margin-top:6px}
+footer{padding:20px 20px 60px;text-align:center;color:#6f6890;font-size:13px}
+.fab{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:40;width:52px;height:52px;border-radius:50%;border:1px solid var(--line);
+  background:rgba(22,15,51,.7);backdrop-filter:blur(10px);color:var(--gold2);display:grid;place-items:center;font-size:21px}
+.fab.on{box-shadow:0 0 26px rgba(247,227,166,.45)}
+</style>
+</head>
+<body data-design="2 · Midnight Mehfil">
+<canvas id="sky" aria-hidden="true"></canvas>
+<div id="lanterns" aria-hidden="true"></div>
+
+<div class="intro" id="intro">
+  <div>
+    <div class="dev" id="i-inv"></div>
+    <div class="cap" style="margin-top:22px">A night written in the stars</div>
+    <div class="names script glow" id="i-names"></div>
+    <div class="cap" id="i-date"></div>
+    <button class="big-lantern" id="light" aria-label="Light the lantern to open the invitation"></button>
+    <p class="hint">Tap the lantern to begin</p>
+  </div>
+</div>
+
+<main>
+  <section class="hero">
+    <div>
+      <div class="moon" data-reveal><video id="hv" muted loop playsinline preload="metadata" aria-hidden="true"></video></div>
+      <div class="names script glow" id="h-g"></div>
+      <div class="amp">weds</div>
+      <div class="names script glow" id="h-b"></div>
+      <div class="date" id="h-date"></div>
+    </div>
+  </section>
+
+  <section class="sec" style="padding-top:20px">
+    <div class="fam glass" data-reveal>
+      <div class="dev" id="f-inv"></div>
+      <div class="cap" style="margin-top:20px">With the blessings of</div>
+      <p class="bless" id="f-bless"></p>
+      <div class="pair">
+        <div><div class="names script glow" id="f-g"></div><small id="f-gp"></small></div>
+        <div class="sep"></div>
+        <div><div class="names script glow" id="f-b"></div><small id="f-bp"></small></div>
+      </div>
+      <p class="lead" id="f-invite"></p>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap" data-reveal>
+      <div class="cap">Counting down to forever</div>
+      <h2 id="c-date"></h2>
+      <p class="lead" id="c-meta"></p>
+      <div class="count" id="count"></div>
+      <p class="lead" id="c-note" style="font-style:italic"></p>
+      <div class="actions" style="justify-content:center;margin-top:26px">
+        <a class="btn solid" id="cal" target="_blank" rel="noopener"></a><button class="btn" id="ics"></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" style="padding-left:0;padding-right:0">
+    <div class="strip-head" data-reveal>
+      <div><div class="cap">The wedding celebrations</div><h2 style="margin-bottom:4px">Eight Moments, Three Nights</h2><p class="lead" style="margin:0" id="e-note"></p></div>
+      <div class="arrows"><button id="prev" aria-label="Previous event">‹</button><button id="next" aria-label="Next event">›</button></div>
+    </div>
+    <div class="strip" id="strip"></div>
+  </section>
+
+  <section class="sec">
+    <div class="rec">
+      <div class="vid" data-reveal><video id="rv" muted loop playsinline preload="none" aria-hidden="true"></video></div>
+      <div data-reveal="2">
+        <div class="cap" id="r-eyebrow"></div>
+        <h2 id="r-title"></h2>
+        <div class="meta" id="r-meta"></div>
+        <p class="lead" style="margin:0" id="r-text"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="venue glass" data-reveal>
+      <iframe id="map" loading="lazy" title="Map to the venue" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      <div class="txt">
+        <div class="cap">Find your way to us</div>
+        <h3 id="v-name"></h3>
+        <p class="addr" id="v-addr"></p>
+        <div class="actions"><a class="btn solid" id="dir" target="_blank" rel="noopener"></a><button class="btn" id="copy"></button></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="rsvp">
+    <div class="rsvp glass" data-reveal>
+      <div class="cap">Kindly reply</div>
+      <h2>Will You Join Us?</h2>
+      <div id="rsvp-box" style="margin-top:26px"></div>
+    </div>
+  </section>
+
+  <section class="sec closing">
+    <div class="wrap" data-reveal>
+      <div class="cap" id="cl-eyebrow"></div>
+      <div class="names script glow" id="cl-names"></div>
+      <p class="lead" id="cl-text"></p>
+      <div class="regards">Regards<b id="cl-regards"></b></div>
+      <div class="actions" style="justify-content:center;margin-top:28px"><button class="btn" id="share"></button></div>
+    </div>
+  </section>
+  <footer id="foot"></footer>
+</main>
+<button class="fab" id="music" hidden aria-label="Play or pause music"></button>
+
+<script src="../shared/data.js"></script>
+<script src="../shared/common.js"></script>
+<script>
+const { W, esc, icon } = INV, $ = id => document.getElementById(id), names = `${W.groom} & ${W.bride}`;
+$("i-inv").textContent = $("f-inv").textContent = W.invocation;
+$("i-names").textContent = names; $("i-date").textContent = W.dateLong;
+$("h-g").textContent = $("f-g").textContent = W.groom; $("h-b").textContent = $("f-b").textContent = W.bride;
+$("h-date").innerHTML = `${W.dateShort}<br><span style="font-size:12px;letter-spacing:.32em;color:var(--muted)">${esc(W.venue.name.toUpperCase())} · ${esc(W.venue.city.toUpperCase())}</span>`;
+$("hv").src = INV.media("ring.mp4"); $("hv").poster = INV.media("ring.jpg");
+$("f-bless").innerHTML = W.blessingsOf.map(esc).join("<br>");
+$("f-gp").textContent = W.groomParents; $("f-bp").textContent = W.brideParents; $("f-invite").textContent = W.invitation;
+$("c-date").textContent = W.dateLong; $("c-meta").textContent = `${W.muhuratLabel} · ${W.venue.name}, ${W.venue.city}`; $("c-note").textContent = W.countdownNote;
+$("cal").innerHTML = icon("calendar") + "Add to calendar"; $("cal").href = INV.gcal(INV.mainEvent());
+$("ics").innerHTML = icon("calendar") + "All events"; $("ics").onclick = INV.downloadICS;
+INV.countdown(t => {
+  const u = (v, k) => `<div class="u"><b>${String(v).padStart(2, "0")}</b><span>${k}</span></div>`, d = `<div class="dot">:</div>`;
+  $("count").innerHTML = u(t.days, "Days") + d + u(t.hours, "Hours") + d + u(t.minutes, "Mins") + d + u(t.seconds, "Secs");
+});
+$("e-note").textContent = W.celebrationsNote;
+const AUR = { mehendi: ["#3f8f4e", "#c58b2a"], dj: ["#8a2be2", "#ff3d8b"], baraat: ["#d94f2b", "#f2b233"] };
+$("strip").innerHTML = W.events.map((e, i) => {
+  const c = AUR[e.icon] || [];
+  const bg = INV.mediaHTML(e) || `<div class="aur" style="--c1:${c[0]};--c2:${c[1]}">${icon(e.icon)}</div>`;
+  return `<article class="film">${bg}<div class="num">${String(i + 1).padStart(2, "0")} / ${String(W.events.length).padStart(2, "0")}</div>
+    <a href="${INV.gcal(e)}" target="_blank" rel="noopener" aria-label="Add ${esc(e.name)} to calendar">${icon("calendar")}</a>
+    <div class="info"><div class="cap">${esc(e.day)}</div><h3>${esc(e.name)}</h3>${e.sub ? `<div class="sub">${esc(e.sub)}</div>` : ""}
+    <div class="meta"><span>${icon("clock")}${esc(e.time)}</span><span>${icon("pin")}${esc(W.venue.name)}</span></div></div></article>`;
+}).join("");
+const strip = $("strip"), stepW = () => strip.querySelector(".film").offsetWidth + 18;
+$("prev").onclick = () => strip.scrollBy({ left: -stepW(), behavior: "smooth" });
+$("next").onclick = () => strip.scrollBy({ left: stepW(), behavior: "smooth" });
+$("rv").src = INV.media("reception.mp4"); $("rv").poster = INV.media("reception.jpg");
+$("r-eyebrow").textContent = W.reception.eyebrow; $("r-title").textContent = W.reception.title;
+$("r-meta").textContent = `${W.reception.date} · ${W.reception.time}`; $("r-text").textContent = W.reception.text;
+$("map").src = INV.mapEmbed(); $("v-name").textContent = W.venue.name; $("v-addr").textContent = W.venue.address;
+$("dir").innerHTML = icon("pin") + "Directions"; $("dir").href = INV.mapsUrl();
+$("copy").innerHTML = icon("copy") + "Copy address"; $("copy").onclick = INV.copyAddress;
+INV.rsvpForm($("rsvp-box"), { submitLabel: "Send RSVP" });
+$("cl-eyebrow").textContent = W.closing.eyebrow; $("cl-names").textContent = names; $("cl-text").textContent = W.closing.text;
+$("cl-regards").textContent = W.closing.regards;
+$("share").innerHTML = icon("share") + "Share invitation"; $("share").onclick = INV.share;
+$("foot").textContent = `${names} · ${W.dateLong} · ${W.venue.name}, ${W.venue.city}`;
+
+// twinkling starfield
+(function stars() {
+  const c = $("sky"), x = c.getContext("2d"); let S = [], w, h;
+  const size = () => { w = c.width = innerWidth * devicePixelRatio; h = c.height = innerHeight * devicePixelRatio;
+    S = Array.from({ length: Math.min(260, (innerWidth * innerHeight) / 5000) }, () => ({ x: Math.random() * w, y: Math.random() * h * .85,
+      r: (Math.random() * 1.2 + .3) * devicePixelRatio, p: Math.random() * 6.28, s: .6 + Math.random() * 1.6 })); };
+  size(); addEventListener("resize", size);
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  (function draw(t) {
+    x.clearRect(0, 0, w, h);
+    for (const s of S) { const a = .35 + .65 * Math.abs(Math.sin(s.p + t / 1000 * s.s)); x.globalAlpha = reduce ? .8 : a;
+      x.fillStyle = "#fff6dd"; x.beginPath(); x.arc(s.x, s.y, s.r, 0, 6.283); x.fill(); }
+    if (!reduce) requestAnimationFrame(draw);
+  })(0);
+})();
+// floating lanterns
+$("lanterns").innerHTML = Array.from({ length: 12 }, () =>
+  `<i class="lantern" style="left:${Math.random() * 96}vw;--s:${18 + Math.random() * 26}px;--t:${16 + Math.random() * 16}s;--d:-${Math.random() * 30}s;--x:${Math.random() * 80 - 40}px"></i>`).join("");
+
+document.body.style.overflow = "hidden";
+$("light").onclick = () => {
+  $("intro").classList.add("lit"); INV.startMusic();
+  setTimeout(() => { $("intro").classList.add("gone"); document.body.style.overflow = ""; }, 1500);
+};
+INV.observe(); INV.music($("music"));
+</script>
+</body>
+</html>

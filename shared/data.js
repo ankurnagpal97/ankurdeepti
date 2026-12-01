@@ -1,0 +1,67 @@
+// ✏️ Every wedding detail lives here. All five designs read from this file,
+// so a change made once appears everywhere.
+window.WEDDING = {
+  groom: "Ankur",
+  bride: "Deepti",
+  invocation: "॥ श्री गणेशाय नमः ॥",
+  blessingsOf: ["Late Shri Hukumatlal Nagpal", "Late Smt. Nirmala Devi Nagpal"],
+  groomParents: "Son of Shri Arjun Nagpal & Smt. Aarti Nagpal",
+  brideParents: "Daughter of Shri Dinesh Arya & Smt. Harsha Arya",
+  invitation: "With the blessings of our families, we request the pleasure of your company as we celebrate the beginning of our forever.",
+  tagline: "Two Hearts, One Beautiful Forever.",
+  glimpse: "Some moments are too special to reveal at once…",
+  dateLong: "Tuesday, 19 January 2027",
+  dateShort: "19 · 01 · 2027",
+  // the countdown runs to the pheras (IST, UTC+05:30)
+  muhurat: "2027-01-19T14:50:00+05:30",
+  muhuratLabel: "Pheras: 2:50 PM",
+  countdownNote: "The wait is almost over. Our forever is about to begin.",
+  celebrationsNote: "Three beautiful days, countless memories.",
+
+  venue: {
+    name: "Luxe Nimantrana",
+    city: "Nagpur",
+    address: "201, Small Scale Industrial Area, Bhandara Road, Opposite Radha Dharam Kata, Nagpur, Maharashtra - 440008, India",
+    mapsQuery: "Luxe Nimantrana, Bhandara Road, Nagpur",
+  },
+
+  // media: a muted looping video (no audio track) or an image, from assets/media/
+  // icon: used when an event has no media
+  events: [
+    { id: "mehendi",   name: "Mehendi & Lade",            day: "Sun, 17 Jan 2027", time: "5:00 PM onwards",  start: "2027-01-17T17:00:00+05:30", hours: 3,   icon: "mehendi",
+      blurb: "Henna, songs and the first colours of the celebration." },
+    { id: "dj",        name: "DJ & Pajama Party",         day: "Sun, 17 Jan 2027", time: "9:00 PM onwards",  start: "2027-01-17T21:00:00+05:30", hours: 3,   icon: "dj",
+      blurb: "Comfy clothes, loud music and dancing till late." },
+    { id: "janeu",     name: "Thread Ceremony",           sub: "Ankur's Janeu Ceremony", day: "Mon, 18 Jan 2027", time: "10:00 AM onwards", start: "2027-01-18T10:00:00+05:30", hours: 2, video: "janeu",
+      blurb: "A sacred thread, ancient mantras and the blessings of elders." },
+    { id: "carnival",  name: "Carnival Blast",            day: "Mon, 18 Jan 2027", time: "2:00 PM onwards",  start: "2027-01-18T14:00:00+05:30", hours: 4,   image: "carnival",
+      blurb: "Games, stalls, cotton candy and a whole lot of fun." },
+    { id: "engagement",name: "Tunes of Love",             sub: "Engagement Celebration", day: "Mon, 18 Jan 2027", time: "8:00 PM onwards", start: "2027-01-18T20:00:00+05:30", hours: 3, video: "ring",
+      blurb: "Rings, promises and an evening of music." },
+    { id: "baraat",    name: "Sehra Bandhan & Baraat",    day: "Tue, 19 Jan 2027", time: "11:00 AM",         start: "2027-01-19T11:00:00+05:30", hours: 3,   icon: "baraat",
+      blurb: "The sehra is tied and the baraat dances its way in." },
+    { id: "pheras",    name: "Wedding Rituals & Pheras",  day: "Tue, 19 Jan 2027", time: "2:50 PM",          start: "2027-01-19T14:50:00+05:30", hours: 3,   video: "pheras", main: true,
+      blurb: "Seven vows around the sacred fire." },
+    { id: "reception", name: "Grand Reception",           day: "Tue, 19 Jan 2027", time: "8:30 PM onwards",  start: "2027-01-19T20:30:00+05:30", hours: 3.5, video: "reception",
+      blurb: "An evening of love, laughter and beautiful memories." },
+  ],
+
+  reception: {
+    eyebrow: "An Evening of Love & Celebration",
+    title: "The Grand Reception",
+    date: "Tuesday, 19 January 2027",
+    time: "8:30 PM onwards",
+    text: "We would be delighted to have you join us for an evening filled with love, laughter and beautiful memories.",
+  },
+
+  closing: {
+    eyebrow: "With Love & Blessings",
+    text: "Your presence will make our celebration even more special. We look forward to celebrating this beautiful beginning with you.",
+    regards: "Nagpal & Jeswani Family",
+  },
+
+  // RSVP: paste the Google Apps Script web-app URL here (see rsvp-google-sheet/SETUP.md).
+  // Until it's set, the form works in preview mode and nothing is saved.
+  rsvpEndpoint: "",
+  rsvpBy: "",   // e.g. "Kindly respond by 31 December 2026" (shown only when filled in)
+};
