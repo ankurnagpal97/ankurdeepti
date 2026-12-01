@@ -1,0 +1,26 @@
+[
+ {
+  "slug": "1",
+  "name": "Midnight Sapphire",
+  "blurb": "Indigo night, glowing gold and rose: the original.",
+  "theme_color": "#0b0920"
+ },
+ {
+  "slug": "2",
+  "name": "Emerald Mehfil",
+  "blurb": "Deep emerald night, antique gold and peach: a rich jewel tone.",
+  "theme_color": "#04140f"
+ },
+ {
+  "slug": "3",
+  "name": "Velvet Rani",
+  "blurb": "Wine and maroon velvet, rose gold and blush: sindoor-red bridal.",
+  "theme_color": "#1c060f"
+ },
+ {
+  "slug": "4",
+  "name": "Ivory Dawn",
+  "blurb": "Ivory and champagne dawn, gold and plum: the light version.",
+  "theme_color": "#fbf4ea"
+ }
+]

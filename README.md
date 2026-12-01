@@ -1,16 +1,19 @@
 # Ankur & Deepti · Wedding Invitation
 
-Five complete invitation designs sharing one set of details and one RSVP sheet.
+The Midnight Garden invitation (palace doors opening on the Ganesha gate, a floral wreath, a vine of events)
+in four colour schemes, sharing one set of details, one RSVP sheet and one music track.
 
-| Path | Design |
+| Path | Colour scheme |
 |---|---|
-| `/` | Chooser: compare all five |
-| `/1/` | Royal Darbar: ivory and gold, palace doors open on the Ganesha gate |
-| `/2/` | Midnight Mehfil: starlit night, lanterns, film-strip events |
-| `/3/` | The Editorial: wedding-issue magazine |
-| `/4/` | Marigold Mela: Indian pop art, carnival tickets, confetti |
-| `/5/` | Garden of Vows: watercolor florals, envelope, vine of events |
-| `/6/` | **Midnight Garden**: Royal Darbar doors + Ganesha gate, Midnight Mehfil colours, Garden of Vows layout |
+| `/` | Chooser: compare all four |
+| `/1/` | Midnight Sapphire: indigo night, gold, rose (the original) |
+| `/2/` | Emerald Mehfil: emerald night, antique gold, peach |
+| `/3/` | Velvet Rani: wine and maroon, rose gold, blush |
+| `/4/` | Ivory Dawn: ivory and champagne, gold, plum (light) |
+
+## Change the layout or colours
+The pages are generated: edit **`src/template.html`** (layout, shared by all four) or **`src/themes.py`** (colours),
+then run `python3 src/build.py`. Don't edit `1/`–`4/` directly; the next build overwrites them.
 
 ## Edit details
 Everything (names, families, events, times, venue, closing) is in **`shared/data.js`**. Change it once and all five designs update.
@@ -20,7 +23,7 @@ Follow **`rsvp-google-sheet/SETUP.md`** (about 5 minutes), then paste the web-ap
 Until then the form runs in preview mode and nothing is saved.
 
 ## Music
-Add your track as **`assets/music.mp3`**. A music button appears automatically in every design, and the music starts on the guest's
+The track is **`assets/music.mp3`** (Tum Prem Ho, flute, trimmed to start at 0:09); replace it to change the music. A music button appears automatically in every design, and the music starts on the guest's
 first tap (browsers block sound before a tap). The event videos have no audio track at all.
 
 ## Preview locally
