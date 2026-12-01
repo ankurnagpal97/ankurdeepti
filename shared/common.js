@@ -105,7 +105,7 @@
       const v = e.target;
       if (e.isIntersecting) { if (v.preload === "none") v.preload = "auto"; v.play().catch(() => {}); } else v.pause();
     }), { threshold: 0.25 });
-    root.querySelectorAll("video[muted], video").forEach(v => { v.muted = true; vo.observe(v); });
+    root.querySelectorAll("video").forEach(v => { v.muted = true; if (!v.hasAttribute("data-manual")) vo.observe(v); });
   }
 
   // ---------- music (hidden until assets/music.mp3 exists) ----------
