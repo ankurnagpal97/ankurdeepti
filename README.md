@@ -10,6 +10,7 @@ Five complete invitation designs sharing one set of details and one RSVP sheet.
 | `/3/` | The Editorial: wedding-issue magazine |
 | `/4/` | Marigold Mela: Indian pop art, carnival tickets, confetti |
 | `/5/` | Garden of Vows: watercolor florals, envelope, vine of events |
+| `/6/` | **Midnight Garden**: Royal Darbar doors + Ganesha gate, Midnight Mehfil colours, Garden of Vows layout |
 
 ## Edit details
 Everything (names, families, events, times, venue, closing) is in **`shared/data.js`**. Change it once and all five designs update.

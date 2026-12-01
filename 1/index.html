@@ -45,7 +45,9 @@ h2{font:600 clamp(34px,6vw,52px)/1.1 'Cormorant Garamond',serif;margin:10px 0 6p
 .doors.open .door.l{transform:rotateY(-108deg)}.doors.open .door.r{transform:rotateY(108deg)}
 .seal{position:relative;z-index:2;text-align:center;color:var(--gold3);transition:opacity .8s,transform .8s;padding:20px}
 .seal .dev{color:var(--gold3);font-size:20px}
-.seal .names{font-size:clamp(54px,13vw,96px);line-height:1;margin:14px 0 4px}
+.seal{width:100%;max-width:560px}
+.seal .names{font-size:clamp(44px,12vw,92px);line-height:1.05;margin:14px 0 6px}
+.seal .names span{display:inline-block}
 .seal .cap{color:var(--gold2)}
 .medal{width:150px;height:150px;margin:26px auto 18px;border-radius:50%;display:grid;place-items:center;cursor:pointer;border:0;
   background:radial-gradient(circle at 35% 30%,#fff3c4,#d9b865 45%,#9c7428 100%);box-shadow:0 0 0 6px rgba(244,226,168,.25),0 20px 40px rgba(0,0,0,.45);
@@ -283,7 +285,7 @@ footer{padding:30px 20px 60px;text-align:center;color:var(--muted);font-size:14p
 <script>
 const { W, esc, icon } = INV, $ = id => document.getElementById(id), names = `${W.groom} & ${W.bride}`;
 $("d-inv").textContent = $("b-inv").textContent = W.invocation;
-$("d-names").textContent = names; $("d-date").textContent = W.dateLong;
+$("d-names").innerHTML = `<span>${esc(W.groom)}</span> <span>&amp; ${esc(W.bride)}</span>`; $("d-date").textContent = W.dateLong;
 $("h-g").textContent = $("c-g").textContent = W.groom; $("h-b").textContent = $("c-b").textContent = W.bride;
 $("h-date").textContent = `${W.dateShort} · ${W.venue.city}`;
 $("b-bless").innerHTML = W.blessingsOf.map(b => `<b>${esc(b)}</b>`).join("");

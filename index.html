@@ -40,7 +40,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:0 16px 40px}
   <p>Each is a complete invitation with every event, the countdown, directions and the RSVP. Hover to see how it opens, then tap to try it.</p>
 </header>
 <main class="grid" id="grid"></main>
-<footer>All five share one set of details (shared/data.js) and one RSVP sheet.</footer>
+<footer>All designs share one set of details (shared/data.js) and one RSVP sheet.</footer>
 <script>
 const D = [
   [1, "Royal Darbar", "Ivory, gold and palace arches. Doors swing open on the Ganesha gate."],
@@ -48,6 +48,7 @@ const D = [
   [3, "The Editorial", "A wedding-issue magazine: bold type, chapters and a reply card."],
   [4, "Marigold Mela", "Pop colours, bunting, carnival tickets and confetti."],
   [5, "Garden of Vows", "Watercolour florals, a sealed envelope and a vine of events."],
+  [6, "Midnight Garden ✦", "Your combination: the Royal Darbar doors and Ganesha gate, Midnight Mehfil colours, Garden of Vows layout."],
 ];
 document.getElementById("grid").innerHTML = D.map(([n, name, desc]) => `
   <a class="d" href="${n}/"><div class="phone"><div class="screen">
