@@ -37,7 +37,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:0 16px 40px}
 <header>
   <small>Ankur &amp; Deepti · 19 January 2027</small>
   <h1>One invitation, <i>four</i> moods</h1>
-  <p>The same Midnight Garden invitation in four colour schemes. Hover to see the doors, then tap to open one.</p>
+  <p>The same Midnight Garden invitation in four colour schemes. Hover to see it opened, then tap to try one.</p>
 </header>
 <main class="grid" id="grid"></main>
 <footer>All designs share one set of details (shared/data.js) and one RSVP sheet.</footer>
@@ -50,7 +50,7 @@ const D = [
 ];
 document.getElementById("grid").innerHTML = D.map(([n, name, desc]) => `
   <a class="d" href="${n}/"><div class="phone"><div class="screen">
-    <img src="assets/previews/${n}.jpg" alt="${name} preview" loading="lazy"><img class="intro" src="assets/previews/${n}-intro.jpg" alt="" loading="lazy">
+    <img src="assets/previews/${n}-intro.jpg" alt="${name} preview" loading="lazy"><img class="intro" src="assets/previews/${n}.jpg" alt="" loading="lazy">
   </div></div><div class="meta"><b>${name}</b><span>${desc}</span><em>Open design ${n} →</em></div></a>`).join("");
 </script>
 </body>
