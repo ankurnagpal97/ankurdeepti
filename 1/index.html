@@ -89,6 +89,8 @@
   --glint:#fffaf0;
   --fw:#fff3c4,#f7e3a6,#e8a5ad,#ffc169,#b9a8ff;
   --fw-blend:lighter;
+  --deity:#f7e3a6;
+  --deity-op:.22;
 }
 /* ===== layout (same for every theme) ===== */
 body{background:var(--bg);color:var(--txt);font:500 16.5px/1.75 'Quicksand',system-ui,sans-serif}
@@ -326,6 +328,14 @@ footer{text-align:center;color:var(--foot);font-size:13.5px;padding:0 20px 50px}
 
 /* ===== feature: fireworks ===== */
 #fw{position:fixed;inset:0;width:100%;height:100%;z-index:88;pointer-events:none}
+
+/* ===== feature: faint deity line art (Shiv–Parvati, Ram–Sita) ===== */
+.deity{position:absolute;left:0;right:0;z-index:0;pointer-events:none;background:var(--deity);opacity:var(--deity-op);
+  -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center;-webkit-mask-size:contain;mask-size:contain}
+.deity.sp{top:24%;bottom:3%;-webkit-mask-image:url(../assets/art/shiv-parvati.png);mask-image:url(../assets/art/shiv-parvati.png)}
+.deity.rs{top:-4%;bottom:-8%;left:-6%;right:-6%;-webkit-mask-image:url(../assets/art/ram-sita.png);mask-image:url(../assets/art/ram-sita.png)}
+.card>:not(.deity),.closing .wrap>:not(.deity){position:relative;z-index:1}
+.closing .wrap{position:relative}
 </style>
 </head>
 <body data-design="Midnight Sapphire">
@@ -369,6 +379,7 @@ footer{text-align:center;color:var(--foot);font-size:13.5px;padding:0 20px 50px}
 
   <section class="sec sec-wreath">
     <div class="card glass" data-reveal>
+      <div class="deity sp" aria-hidden="true"></div>
       <div class="wreath"><div class="oval"><video id="wv" muted loop playsinline preload="metadata" aria-hidden="true"></video></div><svg id="wreath" viewBox="0 0 560 560" class="sprig draw"></svg></div>
       <div class="dev" id="f-inv"></div>
       <div class="cap" style="margin-top:14px">With the blessings of</div>
@@ -411,6 +422,7 @@ footer{text-align:center;color:var(--foot);font-size:13.5px;padding:0 20px 50px}
 
   <section class="sec closing">
     <div class="wrap" data-reveal>
+      <div class="deity rs" aria-hidden="true"></div>
       <svg class="sprig draw" id="endsprig" viewBox="0 0 240 70" style="width:220px;margin:0 auto"></svg>
       <div class="cap" id="cl-eyebrow"></div>
       <div class="names script glow" id="cl-names"></div>
@@ -436,7 +448,7 @@ footer{text-align:center;color:var(--foot);font-size:13.5px;padding:0 20px 50px}
 <script>
 const { W, esc, icon } = INV, $ = id => document.getElementById(id), names = `${W.groom} & ${W.bride}`;
 const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
-const X = Object.assign({ guestGreeting: true, nameShimmer: true, tapSparkles: true, rollingCountdown: true, heroParallax: true, progressThread: true, musicBars: true, scratchReveal: true, eventViewer: true, fireworks: true }, W.extras || {});
+const X = Object.assign({ guestGreeting: true, nameShimmer: true, tapSparkles: true, rollingCountdown: true, heroParallax: true, progressThread: true, musicBars: true, scratchReveal: true, eventViewer: true, fireworks: true, deityArt: true }, W.extras || {});
 const REDUCE = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 // gold line-art botanicals
@@ -606,6 +618,7 @@ function burstAt(x, y, n) {
   }
 }
 if (X.scratchReveal) setupScratch();
+if (!X.deityArt) document.querySelectorAll(".deity").forEach(d => d.remove());
 
 // ===== feature: cinematic event viewer =====
 if (X.eventViewer) {
