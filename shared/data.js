@@ -75,5 +75,8 @@ window.WEDDING = {
     heroParallax: true,      // Ganesha drifts slower than the page; names fade as you scroll
     progressThread: true,    // a hairline of gold at the top fills as you scroll
     musicBars: true,         // the music button shows dancing bars while playing
+    scratchReveal: true,     // a gold foil card guests scratch to reveal the muhurat date & time
+    eventViewer: true,       // tap an event video to open a full-screen viewer; swipe through all celebrations
+    fireworks: true,         // fireworks when a guest RSVPs yes, and a gentle burst at the closing message
   },
 };

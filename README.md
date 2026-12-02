@@ -44,4 +44,5 @@ The seal then reads "Dear Sharma Family," and their RSVP name is pre-filled.
 
 ## Subtle extras
 Switch any of them off in `shared/data.js` → `extras` (set to `false`): personal greeting, name glint, tap sparkles,
-rolling countdown, hero parallax, gold progress thread, music-button bars.
+rolling countdown, hero parallax, gold progress thread, music-button bars, scratch-to-reveal muhurat,
+full-screen event viewer, fireworks.

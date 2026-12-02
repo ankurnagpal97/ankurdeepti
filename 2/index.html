@@ -87,6 +87,8 @@
   --leaf-fill:rgba(168,130,58,.1);
   --sparks:#e8b4b8,#f2c6a8,#d9b865,#f6e3d8;
   --glint:#f3d58a;
+  --fw:#b8862e,#c2566a,#7a4b8a,#d9822b,#3f7a6b;
+  --fw-blend:source-over;
 }
 /* ===== layout (same for every theme) ===== */
 body{background:var(--bg);color:var(--txt);font:500 16.5px/1.75 'Quicksand',system-ui,sans-serif}
@@ -281,6 +283,49 @@ footer{text-align:center;color:var(--foot);font-size:13.5px;padding:0 20px 50px}
 .nobars .fab.on .ic{display:block}.nobars .fab.on::after{display:none}
 .greet{font:400 clamp(30px,7.4vw,42px)/1.15 'Parisienne';color:var(--door-text);margin:14px 0 0;text-shadow:0 0 14px var(--glow2)}
 @media (prefers-reduced-motion:reduce){.shimmer{animation:none;background-position:50% 0}}
+
+/* ===== feature: scratch-to-reveal muhurat ===== */
+.scratch{position:relative;width:min(88vw,370px);height:176px;margin:24px auto 6px;border-radius:24px;overflow:hidden;user-select:none;-webkit-user-select:none;
+  box-shadow:0 0 0 1px var(--line),0 22px 44px -22px rgba(0,0,0,.6),0 0 46px var(--glow2)}
+.scratch .under{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:radial-gradient(circle at 50% 38%,var(--ph1),var(--bg2))}
+.scratch .under small{font:700 12px 'Quicksand';letter-spacing:.26em;text-transform:uppercase;color:var(--gold)}
+.scratch .under b{font:400 clamp(34px,10.5vw,44px)/1.1 'Parisienne';white-space:nowrap;color:var(--name);text-shadow:0 0 18px var(--glow1)}
+.scratch .under span{font:700 16px 'Quicksand';letter-spacing:.1em;color:var(--gold2)}
+.scratch canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;transition:opacity 1s ease}
+.scratch.done canvas{opacity:0;pointer-events:none}
+.scratch.done .under b{animation:pop .9s cubic-bezier(.2,.8,.2,1.2)}
+@keyframes pop{from{transform:scale(.7);opacity:.2}}
+.scratch-hint{display:block;margin:4px auto 0;border:0;background:none;color:var(--muted);font:600 13px 'Quicksand';letter-spacing:.06em;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.revealed-late{animation:fadeup .9s ease both}
+@keyframes fadeup{from{opacity:0;transform:translateY(10px)}}
+
+/* ===== feature: cinematic event viewer ===== */
+.ev .m{cursor:zoom-in}
+.zoom{position:absolute;right:9%;bottom:12%;z-index:2;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;pointer-events:none;
+  background:rgba(10,8,24,.5);backdrop-filter:blur(6px);color:#fff;border:1px solid rgba(255,255,255,.35);font-size:16px;transition:transform .3s}
+.ev .m:hover .zoom{transform:scale(1.12)}
+.lb{position:fixed;inset:0;z-index:85;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:20px;background:rgba(6,4,16,.9);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s;color:#f4ecff;touch-action:pan-y}
+.lb.open{opacity:1;visibility:visible}
+.lb .stage{position:relative;width:min(94vw,1080px);aspect-ratio:16/9;border-radius:20px;overflow:hidden;box-shadow:0 0 0 1px rgba(247,227,166,.3),0 40px 90px -30px rgba(0,0,0,.9),0 0 80px rgba(247,200,120,.18);
+  transform:scale(.94);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.lb.open .stage{transform:none}
+.lb .stage>video,.lb .stage>img{width:100%;height:100%;object-fit:cover;animation:lbin .55s ease}
+@keyframes lbin{from{opacity:0;transform:scale(1.04)}}
+.lb .cap2{text-align:center;max-width:640px;animation:fadeup .5s ease}
+.lb .cap2 .w{font:700 13px 'Quicksand';letter-spacing:.14em;text-transform:uppercase;color:#f7e3a6}
+.lb .cap2 h3{font:400 clamp(28px,5vw,42px)/1.15 'Italiana';margin:4px 0;color:#fff}
+.lb .cap2 .s{font:400 24px 'Parisienne';color:#e8a5ad}
+.lb .cap2 p{margin:4px 0 0;color:#c9c0dc}
+.lb .nav{display:flex;align-items:center;gap:14px}
+.lb button{border:1px solid rgba(247,227,166,.4);background:rgba(255,255,255,.06);color:#f7e3a6;border-radius:50%;width:48px;height:48px;font-size:22px;display:grid;place-items:center;cursor:pointer}
+.lb .x{position:absolute;top:calc(14px + env(safe-area-inset-top));right:14px;width:44px;height:44px;font-size:24px}
+.lb .dots{display:flex;gap:7px}
+.lb .dots i{width:7px;height:7px;border-radius:50%;background:rgba(247,227,166,.3);transition:.3s}
+.lb .dots i.on{background:#f7e3a6;transform:scale(1.4);box-shadow:0 0 8px rgba(247,227,166,.7)}
+
+/* ===== feature: fireworks ===== */
+#fw{position:fixed;inset:0;width:100%;height:100%;z-index:88;pointer-events:none}
 </style>
 </head>
 <body data-design="Ivory Dawn">
@@ -335,7 +380,10 @@ footer{text-align:center;color:var(--foot);font-size:13.5px;padding:0 20px 50px}
 
   <section class="sec">
     <div class="wrap" data-reveal>
-      <div class="cap">Counting down to forever</div><h2 id="c-date"></h2><p class="lead dmeta" id="c-meta"></p>
+      <div class="cap">Counting down to forever</div>
+      <div id="scratchwrap" hidden><div class="scratch" id="scratch"><div class="under"><small>Our muhurat</small><b id="s-date"></b><span id="s-time"></span></div><canvas id="foil" aria-label="Scratch to reveal the date"></canvas></div>
+        <button class="scratch-hint" id="s-tap" type="button">or tap here to reveal</button></div>
+      <h2 id="c-date"></h2><p class="lead dmeta" id="c-meta"></p>
       <div class="count" id="count"></div>
       <p class="lead" style="font-style:italic" id="c-note"></p>
       <div class="actions" style="justify-content:center;margin-top:22px"><a class="btn solid" id="cal" target="_blank" rel="noopener"></a><button class="btn" id="ics"></button></div>
@@ -374,6 +422,13 @@ footer{text-align:center;color:var(--foot);font-size:13.5px;padding:0 20px 50px}
   <footer id="foot"></footer>
 </main>
 <button class="fab" id="music" hidden aria-label="Play or pause music"></button>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Event viewer" hidden>
+  <button class="x" id="lb-x" aria-label="Close">×</button>
+  <div class="stage" id="lb-stage"></div>
+  <div class="cap2" id="lb-cap"></div>
+  <div class="nav"><button id="lb-prev" aria-label="Previous celebration">‹</button><div class="dots" id="lb-dots"></div><button id="lb-next" aria-label="Next celebration">›</button></div>
+</div>
+<canvas id="fw" aria-hidden="true" hidden></canvas>
 
 <script>window.INVITE_BASE = "../";</script>
 <script src="../shared/data.js"></script>
@@ -381,7 +436,7 @@ footer{text-align:center;color:var(--foot);font-size:13.5px;padding:0 20px 50px}
 <script>
 const { W, esc, icon } = INV, $ = id => document.getElementById(id), names = `${W.groom} & ${W.bride}`;
 const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
-const X = Object.assign({ guestGreeting: true, nameShimmer: true, tapSparkles: true, rollingCountdown: true, heroParallax: true, progressThread: true, musicBars: true }, W.extras || {});
+const X = Object.assign({ guestGreeting: true, nameShimmer: true, tapSparkles: true, rollingCountdown: true, heroParallax: true, progressThread: true, musicBars: true, scratchReveal: true, eventViewer: true, fireworks: true }, W.extras || {});
 const REDUCE = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 // gold line-art botanicals
@@ -433,7 +488,7 @@ W.events.forEach(e => {
   if (e.day !== last) { last = e.day; html += `<div style="text-align:center"><span class="dayl" data-reveal>Day ${++dn} · ${esc(e.day)}</span></div>`; }
   const m = INV.mediaHTML(e);
   html += `<article class="ev" data-reveal><span class="leafdot"></span>
-    <div class="m ${m ? "" : "wc"}">${m || `<svg class="blob" viewBox="0 0 100 75" preserveAspectRatio="none"><g filter="url(#wc2)"><ellipse cx="50" cy="38" rx="38" ry="26" fill="${css("--blob")}" opacity=".55"/></g></svg>${icon(e.icon)}`}</div>
+    <div class="m ${m ? "" : "wc"}" data-ev="${e.id}">${m ? `<span class="zoom">${icon("arrow")}</span>` : ""}${m || `<svg class="blob" viewBox="0 0 100 75" preserveAspectRatio="none"><g filter="url(#wc2)"><ellipse cx="50" cy="38" rx="38" ry="26" fill="${css("--blob")}" opacity=".55"/></g></svg>${icon(e.icon)}`}</div>
     <div class="t"><div class="when">${esc(e.day)} · ${esc(e.time)}</div><h3>${esc(e.name)}</h3>${e.sub ? `<div class="sub">${esc(e.sub)}</div>` : ""}
     <p>${esc(e.blurb)}</p><a href="${INV.gcal(e)}" target="_blank" rel="noopener">Add to calendar</a></div></article>`;
 });
@@ -452,7 +507,7 @@ addEventListener("scroll", drawStem, { passive: true }); addEventListener("resiz
 $("map").src = INV.mapEmbed(); $("v-name").textContent = W.venue.name; $("v-addr").textContent = W.venue.address;
 $("dir").innerHTML = icon("pin") + "Directions"; $("dir").href = INV.mapsUrl();
 $("copy").innerHTML = icon("copy") + "Copy address"; $("copy").onclick = INV.copyAddress;
-INV.rsvpForm($("rsvp-box"), { submitLabel: "Send RSVP" });
+INV.rsvpForm($("rsvp-box"), { submitLabel: "Send RSVP", onSent: p => X.fireworks && p.attending.startsWith("Joy") && fireworks(8) });
 $("cl-eyebrow").textContent = W.closing.eyebrow; $("cl-names").textContent = names; $("cl-text").textContent = W.closing.text;
 $("cl-regards").textContent = W.closing.regards; $("foot").textContent = `${names} · ${W.dateLong} · ${W.venue.name}, ${W.venue.city}`;
 $("share").innerHTML = icon("share") + "Share invitation"; $("share").onclick = INV.share;
@@ -500,6 +555,109 @@ if (X.tapSparkles && !REDUCE) addEventListener("pointerdown", e => {
     document.body.appendChild(s); setTimeout(() => s.remove(), 750);
   }
 }, { passive: true });
+
+// ===== feature: scratch-to-reveal muhurat =====
+function setupScratch() {
+  const wrap = $("scratchwrap"), card = $("scratch"), cv = $("foil"), ctx = cv.getContext("2d");
+  $("s-date").textContent = W.dateShort; $("s-time").textContent = W.muhuratLabel.replace(":", " ·").replace(" · ", " · ");
+  wrap.hidden = false; $("c-date").hidden = true; $("c-meta").hidden = true; $("c-meta").textContent = `${W.venue.name}, ${W.venue.city}`;
+  let done = false, drawing = false, last = null, moves = 0;
+  function paint() {
+    const r = card.getBoundingClientRect(), d = devicePixelRatio || 1; cv.width = r.width * d; cv.height = r.height * d; ctx.setTransform(d, 0, 0, d, 0, 0);
+    const g = ctx.createLinearGradient(0, 0, r.width, r.height);
+    g.addColorStop(0, "#b8913f"); g.addColorStop(.35, "#f6e2a2"); g.addColorStop(.55, "#d2ad5c"); g.addColorStop(.8, "#f3dc98"); g.addColorStop(1, "#a9822f");
+    ctx.globalCompositeOperation = "source-over"; ctx.fillStyle = g; ctx.fillRect(0, 0, r.width, r.height);
+    ctx.globalAlpha = .18; ctx.strokeStyle = "#fff8e0"; ctx.lineWidth = 1;
+    for (let x = -r.height; x < r.width; x += 9) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x + r.height, r.height); ctx.stroke(); }
+    ctx.globalAlpha = .55; for (let i = 0; i < 160; i++) { ctx.fillStyle = Math.random() < .5 ? "#fffbe9" : "#8a6522"; ctx.fillRect(Math.random() * r.width, Math.random() * r.height, 1.2, 1.2); }
+    ctx.globalAlpha = 1; ctx.fillStyle = "rgba(60,40,10,.78)"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.font = "700 15px Quicksand, sans-serif"; ctx.fillText("✦  SCRATCH TO REVEAL  ✦", r.width / 2, r.height / 2 - 4);
+    ctx.font = "600 12px Quicksand, sans-serif"; ctx.fillStyle = "rgba(60,40,10,.6)"; ctx.fillText("our wedding muhurat", r.width / 2, r.height / 2 + 18);
+  }
+  function scratchAt(x, y) {
+    ctx.globalCompositeOperation = "destination-out"; ctx.lineCap = "round"; ctx.lineWidth = 46;
+    ctx.beginPath(); ctx.moveTo(last ? last.x : x, last ? last.y : y); ctx.lineTo(x, y); ctx.stroke(); last = { x, y };
+    if (++moves % 8 === 0) check();
+  }
+  function check() {
+    const { width: w, height: h } = cv, data = ctx.getImageData(0, 0, w, h).data; let clear = 0, n = 0;
+    for (let i = 3; i < data.length; i += 4 * 40) { n++; if (data[i] < 40) clear++; }
+    if (clear / n > .42) reveal();
+  }
+  function reveal() {
+    if (done) return; done = true; card.classList.add("done"); $("s-tap").hidden = true;
+    const r = card.getBoundingClientRect(); burstAt(r.left + r.width / 2, r.top + r.height / 2, 26);
+    setTimeout(() => { $("c-meta").hidden = false; $("c-meta").classList.add("revealed-late"); }, 500);
+  }
+  const pos = e => { const r = cv.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
+  cv.addEventListener("pointerdown", e => { drawing = true; last = null; cv.setPointerCapture(e.pointerId); const p = pos(e); scratchAt(p.x, p.y); });
+  cv.addEventListener("pointermove", e => { if (drawing) { const p = pos(e); scratchAt(p.x, p.y); } });
+  ["pointerup", "pointercancel"].forEach(ev => cv.addEventListener(ev, () => { drawing = false; last = null; if (!done) check(); }));
+  $("s-tap").onclick = reveal;
+  document.fonts.ready.then(paint); paint();
+  addEventListener("resize", () => { if (!done) paint(); });
+}
+function burstAt(x, y, n) {
+  for (let i = 0; i < n; i++) {
+    const s = document.createElement("i"), a = Math.random() * 6.283, r = 40 + Math.random() * 90;
+    s.className = "tapspark"; s.style.left = x + "px"; s.style.top = y + "px"; s.style.width = s.style.height = (4 + Math.random() * 5) + "px";
+    s.style.setProperty("--tx", Math.cos(a) * r + "px"); s.style.setProperty("--ty", Math.sin(a) * r + "px"); s.style.animationDuration = ".9s";
+    document.body.appendChild(s); setTimeout(() => s.remove(), 1000);
+  }
+}
+if (X.scratchReveal) setupScratch();
+
+// ===== feature: cinematic event viewer =====
+if (X.eventViewer) {
+  const LB = W.events.filter(e => e.video || e.image), lb = $("lb"); let cur = 0, sx = null;
+  $("lb-dots").innerHTML = LB.map(() => "<i></i>").join("");
+  function show(i) {
+    cur = (i + LB.length) % LB.length; const e = LB[cur];
+    $("lb-stage").innerHTML = e.video
+      ? `<video src="${INV.media(e.video + ".mp4")}" poster="${INV.media(e.video + ".jpg")}" muted loop playsinline autoplay data-manual></video>`
+      : `<img src="${INV.media(e.image + ".jpg")}" alt="${esc(e.name)}">`;
+    const v = $("lb-stage").querySelector("video"); if (v) { v.muted = true; v.play().catch(() => {}); }
+    $("lb-cap").innerHTML = `<div class="w">${esc(e.day)} · ${esc(e.time)}</div><h3>${esc(e.name)}</h3>${e.sub ? `<div class="s">${esc(e.sub)}</div>` : ""}<p>${esc(e.blurb)}</p>`;
+    $("lb-cap").style.animation = "none"; void $("lb-cap").offsetWidth; $("lb-cap").style.animation = "";
+    [...$("lb-dots").children].forEach((d, k) => d.classList.toggle("on", k === cur));
+  }
+  function open(id) { const i = LB.findIndex(e => e.id === id); if (i < 0) return;
+    lb.hidden = false; requestAnimationFrame(() => lb.classList.add("open")); document.body.style.overflow = "hidden"; show(i); $("lb-x").focus(); }
+  function close() { lb.classList.remove("open"); document.body.style.overflow = ""; setTimeout(() => { lb.hidden = true; $("lb-stage").innerHTML = ""; }, 400); }
+  document.querySelectorAll(".ev .m[data-ev]").forEach(m => { if (!m.classList.contains("wc")) m.addEventListener("click", () => open(m.dataset.ev)); });
+  $("lb-x").onclick = close; $("lb-prev").onclick = () => show(cur - 1); $("lb-next").onclick = () => show(cur + 1);
+  lb.addEventListener("click", e => { if (e.target === lb) close(); });
+  addEventListener("keydown", e => { if (lb.hidden) return;
+    if (e.key === "Escape") close(); if (e.key === "ArrowRight") show(cur + 1); if (e.key === "ArrowLeft") show(cur - 1); });
+  lb.addEventListener("pointerdown", e => { sx = e.clientX; });
+  lb.addEventListener("pointerup", e => { if (sx === null) return; const dx = e.clientX - sx; sx = null; if (Math.abs(dx) > 50) show(cur + (dx < 0 ? 1 : -1)); });
+} else document.querySelectorAll(".zoom").forEach(z => z.remove());
+
+// ===== feature: fireworks =====
+function fireworks(bursts = 6) {
+  if (REDUCE) return;
+  const cv = $("fw"), c = cv.getContext("2d"), d = devicePixelRatio || 1, cols = css("--fw").split(",").map(s => s.trim()), blend = css("--fw-blend") || "lighter";
+  cv.hidden = false; cv.width = innerWidth * d; cv.height = innerHeight * d; c.setTransform(d, 0, 0, d, 0, 0);
+  const W2 = innerWidth, H2 = innerHeight, rockets = [], parts = []; let launched = 0;
+  const launch = () => { rockets.push({ x: W2 * (.15 + Math.random() * .7), y: H2 + 10, vx: (Math.random() - .5) * 1.2, vy: -(H2 / 62) * (.85 + Math.random() * .25), col: cols[launched % cols.length] }); launched++; };
+  const timer = setInterval(() => { if (launched < bursts) launch(); else clearInterval(timer); }, 380); launch();
+  (function frame() {
+    c.clearRect(0, 0, W2, H2); c.globalCompositeOperation = blend;
+    for (let i = rockets.length - 1; i >= 0; i--) { const r = rockets[i]; r.x += r.vx; r.y += r.vy; r.vy += .22;
+      c.fillStyle = r.col; c.beginPath(); c.arc(r.x, r.y, 2.2, 0, 6.283); c.fill();
+      if (r.vy >= -1.2) { rockets.splice(i, 1); const n = 95 + Math.random() * 45;
+        for (let k = 0; k < n; k++) { const a = k / n * 6.283 + Math.random() * .05, s = 2 + Math.random() * 4.8;
+          parts.push({ x: r.x, y: r.y, px: r.x, py: r.y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, life: 1, col: Math.random() < .25 ? cols[0] : r.col }); } } }
+    for (let i = parts.length - 1; i >= 0; i--) { const p = parts[i]; p.px = p.x; p.py = p.y; p.x += p.vx; p.y += p.vy; p.vx *= .985; p.vy = p.vy * .985 + .045; p.life -= .0095;
+      if (p.life <= 0) { parts.splice(i, 1); continue; }
+      c.strokeStyle = p.col; c.globalAlpha = p.life; c.lineWidth = 2.6; c.shadowColor = p.col; c.shadowBlur = 8; c.beginPath(); c.moveTo(p.px, p.py); c.lineTo(p.x, p.y); c.stroke(); }
+    c.shadowBlur = 0;
+    c.globalAlpha = 1;
+    if (rockets.length || parts.length || launched < bursts) requestAnimationFrame(frame); else { c.clearRect(0, 0, W2, H2); cv.hidden = true; }
+  })();
+}
+if (X.fireworks) { const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { io.disconnect(); setTimeout(() => fireworks(3), 600); } }), { threshold: .5 });
+  io.observe(document.querySelector(".closing")); }
 
 // the opening: doors part over the Ganesha gate
 const gate = $("gate"); gate.src = INV.media("gate.mp4"); gate.poster = INV.media("gate.jpg");
