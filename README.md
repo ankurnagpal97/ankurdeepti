@@ -1,15 +1,13 @@
 # Ankur & Deepti · Wedding Invitation
 
 The Midnight Garden invitation (palace doors opening on the Ganesha gate, a floral wreath, a vine of events)
-in four colour schemes, sharing one set of details, one RSVP sheet and one music track.
+in two colour schemes, sharing one set of details, one RSVP sheet and one music track.
 
 | Path | Colour scheme |
 |---|---|
-| `/` | Chooser: compare all four |
-| `/1/` | Midnight Sapphire: indigo night, gold, rose (the original) |
-| `/2/` | Emerald Mehfil: emerald night, antique gold, peach |
-| `/3/` | Velvet Rani: wine and maroon, rose gold, blush |
-| `/4/` | Ivory Dawn: ivory and champagne, gold, plum (light) |
+| `/` | Chooser: pick a version |
+| `/1/` | Midnight Sapphire: indigo night, gold, rose |
+| `/2/` | Ivory Dawn: ivory and champagne, gold, plum (light) |
 
 ## Change the layout or colours
 The pages are generated: edit **`src/template.html`** (layout, shared by all four) or **`src/themes.py`** (colours),
@@ -39,3 +37,11 @@ The site is plain static files, so any static host works:
 
 To make one design the home page of your domain, copy its `N/index.html` over the root `index.html` and change
 `../shared/`, `../assets/` paths to `shared/`, `assets/` (or ask Claude to do it).
+
+## Personal links for each guest
+Add `?to=` and the guest's name to any link, e.g. `https://ankurdeepti.com/?to=Sharma%20Family` (use `%20` for spaces).
+The seal then reads "Dear Sharma Family," and their RSVP name is pre-filled.
+
+## Subtle extras
+Switch any of them off in `shared/data.js` → `extras` (set to `false`): personal greeting, name glint, tap sparkles,
+rolling countdown, hero parallax, gold progress thread, music-button bars.

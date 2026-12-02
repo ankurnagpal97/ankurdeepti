@@ -86,6 +86,7 @@
   --blob:#8a3a63;
   --petal-fill:rgba(232,165,173,.35);
   --sparks:#f7e3a6,#e8a5ad,#ffc169,#ffffff;
+  --glint:#fffaf0;
 }
 /* ===== layout (same for every theme) ===== */
 body{background:var(--bg);color:var(--txt);font:500 16.5px/1.75 'Quicksand',system-ui,sans-serif}
@@ -151,14 +152,14 @@ h2{font:400 clamp(36px,6vw,58px)/1.1 'Italiana',serif;color:var(--head);margin:1
 .hero{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;position:relative;overflow:hidden;padding:0;text-align:center}
 .hero video{position:absolute;left:0;right:0;top:0;width:100%;height:80%;object-fit:cover;object-position:50% 30%}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(var(--hero-top),transparent 22%,transparent 40%,var(--hero-mid) 64%,var(--bg) 80%)}
-.hero .in-hero{position:relative;z-index:2;padding:0 20px 90px}
+.hero .in-hero{position:relative;z-index:2;padding:0 20px 122px}
 .hero .dev{font:600 17px 'Noto Serif Devanagari',serif;color:var(--gold2);opacity:.9}
 .hero .names{font-size:clamp(56px,11vw,118px);line-height:1;margin:6px 0 0}
 .hero .and{font:400 16px 'Italiana';letter-spacing:.45em;color:var(--gold);margin:4px 0}
 .hero .date{font:700 15.5px 'Quicksand';letter-spacing:.14em;margin-top:16px;color:var(--gold2)}
 .hero .date span{font-weight:600}
 @media (min-width:900px){.hero video{height:72%}.hero::after{background:linear-gradient(var(--hero-top),transparent 22%,transparent 42%,var(--hero-mid) 58%,var(--bg) 70%)}
-  .hero .names{font-size:clamp(56px,7.4vw,104px)}.hero .in-hero{padding-bottom:64px}}
+  .hero .names{font-size:clamp(56px,7.4vw,104px)}.hero .in-hero{padding-bottom:104px}}
 
 /* families card with wreath */
 .card{position:relative;max-width:800px;margin:0 auto;border-radius:220px 220px 28px 28px;padding:0 clamp(22px,6vw,60px) clamp(36px,6vw,56px)}
@@ -251,6 +252,35 @@ footer{text-align:center;color:var(--foot);font-size:13.5px;padding:0 20px 50px}
 .fab.on{box-shadow:0 0 26px var(--glow1)}
 .spark{position:fixed;top:-30px;z-index:70;pointer-events:none;width:12px;height:15px;border-radius:80% 0 80% 0;opacity:.9;animation:fall linear forwards}
 @keyframes fall{to{transform:translate(var(--dx),110vh) rotate(var(--r))}}
+
+/* blessings: groom's side | bride's side */
+.bl-grid{display:grid;grid-template-columns:1fr auto 1fr;gap:20px;align-items:center;max-width:580px;margin:8px auto 0}
+.bl-sep{width:1px;height:48px;background:linear-gradient(transparent,var(--gold),transparent)}
+@media (max-width:600px){.bl-grid{grid-template-columns:1fr;gap:10px}.bl-sep{width:70px;height:1px;margin:0 auto;background:linear-gradient(90deg,transparent,var(--gold),transparent)}}
+
+/* scroll cue after the doors open */
+.scrollcue{position:absolute;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:4;display:flex;flex-direction:column;align-items:center;gap:4px;
+  color:var(--gold2);font:700 12.5px 'Quicksand';letter-spacing:.24em;text-transform:uppercase;white-space:nowrap;opacity:0;transition:opacity .9s;pointer-events:none;text-shadow:0 0 12px var(--glow1)}
+.scrollcue.show{opacity:1}.scrollcue.show.hide{opacity:0}
+.scrollcue i{display:block;width:15px;height:15px;border-right:2.5px solid currentColor;border-bottom:2.5px solid currentColor;transform:rotate(45deg);animation:chev 1.6s infinite;filter:drop-shadow(0 0 6px var(--glow1))}
+.scrollcue i+i{animation-delay:.22s;margin-top:-7px}
+@keyframes chev{0%{opacity:0;transform:translateY(-6px) rotate(45deg)}45%{opacity:1}100%{opacity:0;transform:translateY(9px) rotate(45deg)}}
+
+/* ---- subtle extras (switch each off in shared/data.js → extras) ---- */
+.thread{position:fixed;left:0;top:0;height:2px;width:100%;z-index:55;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,transparent,var(--gold) 25%,var(--gold2));box-shadow:0 0 10px var(--glow1);pointer-events:none}
+.shimmer{background:linear-gradient(110deg,var(--name) 42%,var(--glint) 50%,var(--name) 58%);background-size:260% 100%;background-position:130% 0;-webkit-background-clip:text;background-clip:text;
+  color:transparent!important;text-shadow:none!important;filter:drop-shadow(0 0 14px var(--glow1));animation:glint 7s ease-in-out infinite;padding:0 .12em}
+@keyframes glint{0%,60%{background-position:130% 0}100%{background-position:-30% 0}}
+.tapspark{position:fixed;z-index:90;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:var(--gold2);box-shadow:0 0 8px var(--glow1);pointer-events:none;animation:tapspark .7s ease-out forwards}
+@keyframes tapspark{to{transform:translate(var(--tx),var(--ty)) scale(.2);opacity:0}}
+.bloom b.roll{animation:roll .5s cubic-bezier(.2,.7,.2,1)}
+@keyframes roll{from{transform:translateY(-38%);opacity:0}}
+.fab.on .ic{display:none}
+.fab.on::after{content:"";width:18px;height:16px;background:linear-gradient(var(--gold2),var(--gold2)) left bottom/3px 40% no-repeat,linear-gradient(var(--gold2),var(--gold2)) center bottom/3px 90% no-repeat,linear-gradient(var(--gold2),var(--gold2)) right bottom/3px 60% no-repeat;animation:eq .8s ease-in-out infinite alternate}
+@keyframes eq{to{background-size:3px 95%,3px 30%,3px 85%}}
+.nobars .fab.on .ic{display:block}.nobars .fab.on::after{display:none}
+.greet{font:400 clamp(30px,7.4vw,42px)/1.15 'Parisienne';color:var(--door-text);margin:14px 0 0;text-shadow:0 0 14px var(--glow2)}
+@media (prefers-reduced-motion:reduce){.shimmer{animation:none;background-position:50% 0}}
 </style>
 </head>
 <body data-design="Midnight Sapphire">
@@ -269,6 +299,7 @@ footer{text-align:center;color:var(--foot);font-size:13.5px;padding:0 20px 50px}
   <div class="door l"></div><div class="door r"></div>
   <div class="seal">
     <div class="dev" id="d-inv"></div>
+    <div class="greet" id="d-greet" hidden></div>
     <div class="cap" style="margin-top:18px">The wedding of</div>
     <div class="names script" id="d-names"></div>
     <div class="sdate" id="d-date"></div>
@@ -277,6 +308,7 @@ footer{text-align:center;color:var(--foot);font-size:13.5px;padding:0 20px 50px}
   </div>
 </div>
 
+<div class="thread" id="thread" hidden></div>
 <main>
   <section class="hero">
     <video id="gate" muted playsinline preload="auto" data-manual aria-hidden="true"></video>
@@ -287,6 +319,7 @@ footer{text-align:center;color:var(--foot);font-size:13.5px;padding:0 20px 50px}
       <div class="names script glow" id="h-b"></div>
       <div class="date" id="h-date"></div>
     </div>
+    <div class="scrollcue" id="cue" aria-hidden="true"><span>Scroll to explore</span><i></i><i></i></div>
   </section>
 
   <section class="sec sec-wreath">
@@ -348,6 +381,8 @@ footer{text-align:center;color:var(--foot);font-size:13.5px;padding:0 20px 50px}
 <script>
 const { W, esc, icon } = INV, $ = id => document.getElementById(id), names = `${W.groom} & ${W.bride}`;
 const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const X = Object.assign({ guestGreeting: true, nameShimmer: true, tapSparkles: true, rollingCountdown: true, heroParallax: true, progressThread: true, musicBars: true }, W.extras || {});
+const REDUCE = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 // gold line-art botanicals
 const leaf = (x, y, a, s = 1) => `<path class="lf" d="M0 0C${6 * s} ${-7 * s} ${17 * s} ${-7 * s} ${24 * s} 0C${17 * s} ${7 * s} ${6 * s} ${7 * s} 0 0Z" transform="translate(${x} ${y}) rotate(${a})"/>`;
@@ -376,14 +411,22 @@ $("d-names").innerHTML = `<span>${esc(W.groom)}</span> <span>&amp; ${esc(W.bride
 $("h-g").textContent = $("f-g").textContent = W.groom; $("h-b").textContent = $("f-b").textContent = W.bride;
 $("h-date").innerHTML = `${esc(W.dateLong)}<br><span style="font-size:12.5px;color:var(--muted)">${esc(W.venue.name)} · ${esc(W.venue.city)}</span>`;
 $("wv").src = INV.media("pheras.mp4"); $("wv").poster = INV.media("pheras.jpg");
-$("f-bless").innerHTML = W.blessingsOf.map(esc).join("<br>");
+$("f-bless").innerHTML = `<div class="bl-grid"><div>${W.blessingsOf.map(esc).join("<br>")}</div><div class="bl-sep"></div><div>${(W.blessingsOfBride || []).map(esc).join("<br>")}</div></div>`;
 $("f-gp").textContent = W.groomParents; $("f-bp").textContent = W.brideParents; $("f-invite").textContent = W.invitation;
 $("c-date").textContent = W.dateLong; $("c-meta").textContent = `${W.muhuratLabel} · ${W.venue.name}, ${W.venue.city}`; $("c-note").textContent = W.countdownNote;
 $("cal").innerHTML = icon("calendar") + "Add to calendar"; $("cal").href = INV.gcal(INV.mainEvent());
 $("ics").innerHTML = icon("calendar") + "All events"; $("ics").onclick = INV.downloadICS;
 const BLOOMS = [1, 2, 3, 4].map(i => css(`--bloom${i}`));
-INV.countdown(t => { $("count").innerHTML = [["days", t.days], ["hours", t.hours], ["mins", t.minutes], ["secs", t.seconds]].map(([k, v], i) =>
-  `<div class="bloom"><svg viewBox="0 0 100 100" aria-hidden="true"><g filter="url(#wc2)"><circle cx="50" cy="50" r="38" fill="${BLOOMS[i]}" opacity=".85"/></g></svg><b>${String(v).padStart(2, "0")}</b><span>${k}</span></div>`).join(""); });
+const UNITS = [["days", "days"], ["hours", "hours"], ["minutes", "mins"], ["seconds", "secs"]];
+$("count").innerHTML = UNITS.map(([, k], i) =>
+  `<div class="bloom"><svg viewBox="0 0 100 100" aria-hidden="true"><g filter="url(#wc2)"><circle cx="50" cy="50" r="38" fill="${BLOOMS[i]}" opacity=".85"/></g></svg><b></b><span>${k}</span></div>`).join("");
+const NUMS = [...$("count").querySelectorAll("b")];
+INV.countdown(t => UNITS.forEach(([key], i) => {
+  const s = String(t[key]).padStart(2, "0"), b = NUMS[i];
+  if (b.textContent === s) return;
+  const first = !b.textContent; b.textContent = s;
+  if (X.rollingCountdown && !first && !REDUCE) { b.classList.remove("roll"); void b.offsetWidth; b.classList.add("roll"); }
+}));
 $("e-note").textContent = W.celebrationsNote;
 let html = "", last = "", dn = 0;
 W.events.forEach(e => {
@@ -429,6 +472,35 @@ $("share").innerHTML = icon("share") + "Share invitation"; $("share").onclick = 
 $("lanterns").innerHTML = Array.from({ length: 11 }, () =>
   `<i class="lantern" style="left:${Math.random() * 96}vw;--s:${16 + Math.random() * 24}px;--t:${16 + Math.random() * 16}s;--d:-${Math.random() * 30}s;--x:${Math.random() * 80 - 40}px"></i>`).join("");
 
+// ---- subtle extras ----
+const thread = $("thread"), cue = $("cue"), heroTxt = document.querySelector(".hero .in-hero");
+const guest = (new URLSearchParams(location.search).get("to") || "").replace(/\s+/g, " ").trim().slice(0, 60);
+if (X.guestGreeting && guest) {
+  $("d-greet").textContent = `Dear ${guest},`; $("d-greet").hidden = false;
+  const nm = document.querySelector("#rsvp-box [name=name]"); if (nm && !nm.value) nm.value = guest;
+}
+if (X.nameShimmer) ["h-g", "h-b", "cl-names"].forEach(id => $(id).classList.add("shimmer"));
+if (!X.musicBars) document.body.classList.add("nobars");
+let ticking = false;
+addEventListener("scroll", () => { if (ticking) return; ticking = true; requestAnimationFrame(() => { ticking = false;
+  const y = scrollY, H = document.documentElement.scrollHeight - innerHeight;
+  if (X.progressThread) thread.style.transform = `scaleX(${H > 0 ? Math.min(1, y / H) : 0})`;
+  if (y > 60) cue.classList.add("hide");
+  if (X.heroParallax && !REDUCE && y < innerHeight * 1.3) {
+    gate.style.transform = `translateY(${y * .3}px)`; heroTxt.style.transform = `translateY(${y * .12}px)`;
+    heroTxt.style.opacity = Math.max(0, 1 - y / (innerHeight * .75));
+  }
+}); }, { passive: true });
+if (X.tapSparkles && !REDUCE) addEventListener("pointerdown", e => {
+  if (e.target.closest("input,textarea,select,iframe")) return;
+  for (let i = 0; i < 8; i++) {
+    const s = document.createElement("i"), a = i / 8 * 6.283 + Math.random() * .4, r = 18 + Math.random() * 18;
+    s.className = "tapspark"; s.style.left = e.clientX + "px"; s.style.top = e.clientY + "px";
+    s.style.setProperty("--tx", Math.cos(a) * r + "px"); s.style.setProperty("--ty", Math.sin(a) * r + "px");
+    document.body.appendChild(s); setTimeout(() => s.remove(), 750);
+  }
+}, { passive: true });
+
 // the opening: doors part over the Ganesha gate
 const gate = $("gate"); gate.src = INV.media("gate.mp4"); gate.poster = INV.media("gate.jpg");
 document.body.style.overflow = "hidden";
@@ -439,9 +511,9 @@ function sparks(n) { const C = css("--sparks").split(",").map(s => s.trim());
     p.style.animationDelay = Math.random() * 2 + "s"; document.body.appendChild(p); setTimeout(() => p.remove(), 10000); } }
 // the opening plays once and then rests on its final frame (no loop)
 $("open").onclick = () => {
-  $("doors").classList.add("open"); INV.startMusic();
+  $("doors").classList.add("open"); INV.startMusic(); navigator.vibrate && navigator.vibrate(20);
   gate.currentTime = 0; gate.play().catch(() => {}); sparks(40);
-  setTimeout(() => { $("doors").classList.add("gone"); document.body.style.overflow = ""; layoutStem(); }, 2500);
+  setTimeout(() => { $("doors").classList.add("gone"); document.body.style.overflow = ""; layoutStem(); cue.classList.add("show"); thread.hidden = !X.progressThread; }, 2500);
 };
 INV.observe(); INV.music($("music"));
 </script>

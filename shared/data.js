@@ -4,7 +4,8 @@ window.WEDDING = {
   groom: "Ankur",
   bride: "Deepti",
   invocation: "॥ श्री गणेशाय नमः ॥",
-  blessingsOf: ["Late Shri Hukumatlal Nagpal", "Late Smt. Nirmala Devi Nagpal"],
+  blessingsOf: ["Late Shri Hukumatlal Nagpal", "Late Smt. Nirmala Devi Nagpal"],          // groom's grandparents
+  blessingsOfBride: ["Shri Jaswant Singh Arya", "Smt. Indira Arya"],                       // bride's grandparents
   groomParents: "Son of Shri Arjun Nagpal & Smt. Monica Nagpal",
   brideParents: "Daughter of Shri Dinesh Arya & Smt. Harsha Arya",
   invitation: "With the blessings of our families, we request the pleasure of your company as we celebrate the beginning of our forever.",
@@ -64,4 +65,15 @@ window.WEDDING = {
   // Until it's set, the form works in preview mode and nothing is saved.
   rsvpEndpoint: "https://script.google.com/macros/s/AKfycbzGh0JxhRbQ0y-eGENvGjv1cqJ9HFGnXradcCE9YHWCmoqMGojlerZZxQ4oWIfC2yI/exec",
   rsvpBy: "",   // e.g. "Kindly respond by 31 December 2026" (shown only when filled in)
+
+  // Subtle extras: set any to false to switch it off on every page.
+  extras: {
+    guestGreeting: true,     // ankurdeepti.com/?to=Sharma%20Family  →  "Dear Sharma Family," on the seal + RSVP name pre-filled
+    nameShimmer: true,       // a slow gold glint sweeps across the couple's names
+    tapSparkles: true,       // tiny gold sparks wherever a guest taps
+    rollingCountdown: true,  // countdown digits roll gently as they change
+    heroParallax: true,      // Ganesha drifts slower than the page; names fade as you scroll
+    progressThread: true,    // a hairline of gold at the top fills as you scroll
+    musicBars: true,         // the music button shows dancing bars while playing
+  },
 };
