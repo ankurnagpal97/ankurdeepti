@@ -58,7 +58,7 @@ window.WEDDING = {
   closing: {
     eyebrow: "With Love & Blessings",
     text: "Your presence will make our celebration even more special. We look forward to celebrating this beautiful beginning with you.",
-    regards: "Nagpal & Jeswani Family",
+    regards: "Nagpal, Arya & Jeswani Family",
   },
 
   // RSVP: paste the Google Apps Script web-app URL here (see rsvp-google-sheet/SETUP.md).
