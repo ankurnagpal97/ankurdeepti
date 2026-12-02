@@ -169,7 +169,13 @@
       const btn = f.querySelector(".rsvp-submit"); btn.disabled = true; status.textContent = "Sending your RSVP… this can take a few seconds.";
       try {
         if (W.rsvpEndpoint) {
-          await fetch(W.rsvpEndpoint, { method: "POST", mode: "no-cors", body: new URLSearchParams(payload) });
+          // Google's reply is readable, so only say "thank you" once the sheet confirms the row was saved.
+          const send = async () => {
+            const res = await fetch(W.rsvpEndpoint, { method: "POST", body: new URLSearchParams(payload) });
+            const j = await res.json().catch(() => ({}));
+            if (!res.ok || !j.ok) throw new Error("not saved");
+          };
+          try { await send(); } catch (e1) { await new Promise(r => setTimeout(r, 1500)); await send(); }   // one automatic retry
         } else {
           console.info("RSVP preview mode (no rsvpEndpoint set in shared/data.js):", payload);
           await new Promise(r => setTimeout(r, 600));
@@ -182,7 +188,7 @@
         status.classList.add("ok");
         opts.onSent && opts.onSent(payload);
       } catch (err) {
-        status.textContent = "Couldn't send just now. Please check your connection and try again."; status.classList.add("err");
+        status.textContent = "Sorry, we couldn't save your RSVP just now. Your answers are still here, so please tap the button to try again."; status.classList.add("err");
       } finally { btn.disabled = false; }
     });
   }

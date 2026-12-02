@@ -603,28 +603,42 @@ if (X.eventViewer) {
 } else document.querySelectorAll(".zoom").forEach(z => z.remove());
 
 // ===== feature: fireworks =====
+const FW = { running: false, pending: 0, rockets: [], parts: [] };
 function fireworks(bursts = 6) {
   if (REDUCE) return;
-  const cv = $("fw"), c = cv.getContext("2d"), d = devicePixelRatio || 1, cols = css("--fw").split(",").map(s => s.trim()), blend = css("--fw-blend") || "lighter";
-  cv.hidden = false; cv.width = innerWidth * d; cv.height = innerHeight * d; c.setTransform(d, 0, 0, d, 0, 0);
-  const W2 = innerWidth, H2 = innerHeight, rockets = [], parts = []; let launched = 0;
-  const launch = () => { rockets.push({ x: W2 * (.15 + Math.random() * .7), y: H2 + 10, vx: (Math.random() - .5) * 1.2, vy: -(H2 / 62) * (.85 + Math.random() * .25), col: cols[launched % cols.length] }); launched++; };
-  const timer = setInterval(() => { if (launched < bursts) launch(); else clearInterval(timer); }, 380); launch();
-  (function frame() {
-    c.clearRect(0, 0, W2, H2); c.globalCompositeOperation = blend;
-    for (let i = rockets.length - 1; i >= 0; i--) { const r = rockets[i]; r.x += r.vx; r.y += r.vy; r.vy += .22;
-      c.fillStyle = r.col; c.beginPath(); c.arc(r.x, r.y, 2.2, 0, 6.283); c.fill();
-      if (r.vy >= -1.2) { rockets.splice(i, 1); const n = 95 + Math.random() * 45;
-        for (let k = 0; k < n; k++) { const a = k / n * 6.283 + Math.random() * .05, s = 2 + Math.random() * 4.8;
-          parts.push({ x: r.x, y: r.y, px: r.x, py: r.y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, life: 1, col: Math.random() < .25 ? cols[0] : r.col }); } } }
-    for (let i = parts.length - 1; i >= 0; i--) { const p = parts[i]; p.px = p.x; p.py = p.y; p.x += p.vx; p.y += p.vy; p.vx *= .985; p.vy = p.vy * .985 + .045; p.life -= .0095;
-      if (p.life <= 0) { parts.splice(i, 1); continue; }
-      c.strokeStyle = p.col; c.globalAlpha = p.life; c.lineWidth = 2.6; c.shadowColor = p.col; c.shadowBlur = 8; c.beginPath(); c.moveTo(p.px, p.py); c.lineTo(p.x, p.y); c.stroke(); }
-    c.shadowBlur = 0;
+  FW.pending += bursts;                                   // a show already running just gets more rockets
+  if (FW.running) return;
+  FW.running = true;
+  const cv = $("fw"), c = cv.getContext("2d"), d = Math.min(devicePixelRatio || 1, 1.5);
+  const cols = css("--fw").split(",").map(s => s.trim()), blend = css("--fw-blend") || "lighter";
+  let W2 = innerWidth, H2 = innerHeight;
+  cv.width = W2 * d; cv.height = H2 * d; c.setTransform(d, 0, 0, d, 0, 0); cv.hidden = false;
+  let n = 0, nextLaunch = 0, lastT = performance.now();
+  function frame(now) {
+    const dt = Math.min(2.5, (now - lastT) / 16.7); lastT = now;          // keep speed steady even if frames are slow
+    if (FW.pending > 0 && now >= nextLaunch) {
+      FW.rockets.push({ x: W2 * (.15 + Math.random() * .7), y: H2 + 10, vx: (Math.random() - .5) * 1.2, vy: -(H2 / 62) * (.85 + Math.random() * .25), col: cols[n++ % cols.length] });
+      FW.pending--; nextLaunch = now + 380;
+    }
+    c.clearRect(0, 0, W2, H2); c.globalCompositeOperation = blend; c.lineCap = "round";
+    for (let i = FW.rockets.length - 1; i >= 0; i--) { const r = FW.rockets[i]; r.x += r.vx * dt; r.y += r.vy * dt; r.vy += .22 * dt;
+      c.fillStyle = r.col; c.globalAlpha = 1; c.beginPath(); c.arc(r.x, r.y, 2.2, 0, 6.283); c.fill();
+      if (r.vy >= -1.2) { FW.rockets.splice(i, 1); const k = 80 + Math.random() * 30;
+        for (let j = 0; j < k && FW.parts.length < 900; j++) { const a = j / k * 6.283 + Math.random() * .05, s = 2 + Math.random() * 4.8;
+          FW.parts.push({ x: r.x, y: r.y, px: r.x, py: r.y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, life: 1, col: Math.random() < .25 ? cols[0] : r.col }); } } }
+    for (let i = FW.parts.length - 1; i >= 0; i--) { const p = FW.parts[i];
+      p.px = p.x; p.py = p.y; p.x += p.vx * dt; p.y += p.vy * dt; p.vx *= Math.pow(.985, dt); p.vy = p.vy * Math.pow(.985, dt) + .045 * dt; p.life -= .0095 * dt;
+      if (p.life <= 0) { FW.parts.splice(i, 1); continue; }
+      c.strokeStyle = p.col; c.globalAlpha = p.life * .35; c.lineWidth = 5; c.beginPath(); c.moveTo(p.px, p.py); c.lineTo(p.x, p.y); c.stroke();   // soft halo
+      c.globalAlpha = p.life; c.lineWidth = 2; c.stroke(); }                                                                                       // bright core
     c.globalAlpha = 1;
-    if (rockets.length || parts.length || launched < bursts) requestAnimationFrame(frame); else { c.clearRect(0, 0, W2, H2); cv.hidden = true; }
-  })();
+    if (FW.pending > 0 || FW.rockets.length || FW.parts.length) requestAnimationFrame(frame);
+    else { c.clearRect(0, 0, W2, H2); cv.hidden = true; FW.running = false; }
+  }
+  requestAnimationFrame(frame);
 }
+// if the tab is hidden mid-show, browsers pause animation; clear any half-drawn frame when the guest returns
+document.addEventListener("visibilitychange", () => { if (!document.hidden && !FW.running) { $("fw").hidden = true; } });
 if (X.fireworks) { const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { io.disconnect(); setTimeout(() => fireworks(3), 600); } }), { threshold: .5 });
   io.observe(document.querySelector(".closing")); }
 
