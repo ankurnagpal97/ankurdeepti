@@ -78,6 +78,7 @@ window.WEDDING = {
     scratchReveal: true,     // a gold foil card guests scratch to reveal the muhurat date & time
     eventViewer: true,       // tap an event video to open a full-screen viewer; swipe through all celebrations
     fireworks: true,         // fireworks when a guest RSVPs yes, and a gentle burst at the closing message
+    handsVideo: true,        // bride's and groom's hands clasp under the names after the doors open
     deityArt: true,          // faint gold line art: Shiv–Parvati behind the families card, Ram–Sita behind the closing
   },
 };

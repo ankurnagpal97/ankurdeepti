@@ -31,7 +31,7 @@ THEMES = [
             "--wash1": "#5b2a6e", "--wash2": "#8a3a63", "--wash3": "#1f3d5c", "--wash4": "#2e5b56",
             "--bloom1": "#6b2f73", "--bloom2": "#8a3a63", "--bloom3": "#1f4d5c", "--bloom4": "#5a3d8a", "--bloom-num": "#ffffff", "--bloom-label": "#f7e3a6",
             "--ph1": "#3a2160", "--ph2": "#1a1038", "--blob": "#8a3a63", "--petal-fill": "rgba(232,165,173,.35)",
-            "--sparks": "#f7e3a6,#e8a5ad,#ffc169,#ffffff", "--glint": "#fffaf0", "--fw": "#fff3c4,#f7e3a6,#e8a5ad,#ffc169,#b9a8ff", "--fw-blend": "lighter", "--deity": "#f7e3a6", "--deity-op": ".22"},
+            "--sparks": "#f7e3a6,#e8a5ad,#ffc169,#ffffff", "--glint": "#fffaf0", "--fw": "#fff3c4,#f7e3a6,#e8a5ad,#ffc169,#b9a8ff", "--fw-blend": "lighter", "--deity": "#f7e3a6", "--deity-op": ".22", "--hands": "dark"},
     },
     {
         "slug": "2", "name": "Ivory Dawn", "theme_color": "#fbf4ea", "events_title": "A Garden of Days",
@@ -55,6 +55,6 @@ THEMES = [
             "--wash1": "#f3d3cf", "--wash2": "#f2c6a8", "--wash3": "#e7dcef", "--wash4": "#dfe8d6",
             "--bloom1": "#f3d0cc", "--bloom2": "#f2c6a8", "--bloom3": "#e3d6ee", "--bloom4": "#dbe6d2", "--bloom-num": "#3e2a44", "--bloom-label": "#b8656f",
             "--ph1": "#fbe7dc", "--ph2": "#f1d6c6", "--blob": "#f2c6a8", "--petal-fill": "rgba(184,101,111,.22)", "--leaf-fill": "rgba(168,130,58,.1)",
-            "--sparks": "#e8b4b8,#f2c6a8,#d9b865,#f6e3d8", "--glint": "#f3d58a", "--fw": "#b8862e,#c2566a,#7a4b8a,#d9822b,#3f7a6b", "--fw-blend": "source-over", "--deity": "#8f6a2a", "--deity-op": ".21"},
+            "--sparks": "#e8b4b8,#f2c6a8,#d9b865,#f6e3d8", "--glint": "#f3d58a", "--fw": "#b8862e,#c2566a,#7a4b8a,#d9822b,#3f7a6b", "--fw-blend": "source-over", "--deity": "#8f6a2a", "--deity-op": ".21", "--hands": "light"},
     },
 ]

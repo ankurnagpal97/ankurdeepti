@@ -91,6 +91,7 @@
   --fw-blend:source-over;
   --deity:#8f6a2a;
   --deity-op:.21;
+  --hands:light;
 }
 /* ===== layout (same for every theme) ===== */
 body{background:var(--bg);color:var(--txt);font:500 16.5px/1.75 'Quicksand',system-ui,sans-serif}
@@ -154,16 +155,18 @@ h2{font:400 clamp(36px,6vw,58px)/1.1 'Italiana',serif;color:var(--head);margin:1
 
 /* hero: the Ganesha gate */
 .hero{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;position:relative;overflow:hidden;padding:0;text-align:center}
-.hero video{position:absolute;left:0;right:0;top:0;width:100%;height:80%;object-fit:cover;object-position:50% 30%}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(var(--hero-top),transparent 22%,transparent 40%,var(--hero-mid) 64%,var(--bg) 80%)}
+.hero #gate{position:absolute;left:0;right:0;top:0;width:100%;height:58%;object-fit:cover;object-position:50% 30%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(var(--hero-top),transparent 20%,transparent 34%,var(--hero-mid) 50%,var(--bg) 59%)}
 .hero .in-hero{position:relative;z-index:2;padding:0 20px 122px}
 .hero .dev{font:600 17px 'Noto Serif Devanagari',serif;color:var(--gold2);opacity:.9}
 .hero .names{font-size:clamp(56px,11vw,118px);line-height:1;margin:6px 0 0}
 .hero .and{font:400 16px 'Italiana';letter-spacing:.45em;color:var(--gold);margin:4px 0}
 .hero .date{font:700 15.5px 'Quicksand';letter-spacing:.14em;margin-top:16px;color:var(--gold2)}
 .hero .date span{font-weight:600}
-@media (min-width:900px){.hero video{height:72%}.hero::after{background:linear-gradient(var(--hero-top),transparent 22%,transparent 42%,var(--hero-mid) 58%,var(--bg) 70%)}
-  .hero .names{font-size:clamp(56px,7.4vw,104px)}.hero .in-hero{padding-bottom:104px}}
+@media (min-width:900px){.hero #gate{height:54%;object-position:50% 16%}.hero::after{background:linear-gradient(var(--hero-top),transparent 22%,transparent 30%,var(--hero-mid) 44%,var(--bg) 53%)}
+  .hero .names{font-size:clamp(46px,5vw,74px)}.hero .in-hero{padding-bottom:92px}.hero .hands{width:330px;margin-top:8px}}
+@media (max-width:899px) and (max-height:740px){.hero .names{font-size:clamp(44px,12vw,58px)}.hero .hands{width:min(68vw,280px);margin-top:6px}
+  .hero .dev{font-size:14px}.hero .date{margin-top:10px}.hero .in-hero{padding-bottom:104px}}
 
 /* families card with wreath */
 .card{position:relative;max-width:800px;margin:0 auto;border-radius:220px 220px 28px 28px;padding:0 clamp(22px,6vw,60px) clamp(36px,6vw,56px)}
@@ -336,6 +339,13 @@ footer{text-align:center;color:var(--foot);font-size:13.5px;padding:0 20px 50px}
 .deity.rs{top:-4%;bottom:-8%;left:-6%;right:-6%;-webkit-mask-image:url(../assets/art/ram-sita.png);mask-image:url(../assets/art/ram-sita.png)}
 .card>:not(.deity),.closing .wrap>:not(.deity){position:relative;z-index:1}
 .closing .wrap{position:relative}
+
+/* ===== hands clasping under the names (plays once, holds the clasp) ===== */
+.hands{width:min(84vw,460px);aspect-ratio:1280/432;margin:12px auto 2px;opacity:0;transition:opacity 1s ease;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent),linear-gradient(transparent,#000 18%,#000 82%,transparent);
+  -webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent),linear-gradient(transparent,#000 18%,#000 82%,transparent);mask-composite:intersect}
+.hands.on{opacity:1}
+.hands video{width:100%;height:100%;object-fit:cover;display:block}
 </style>
 </head>
 <body data-design="Ivory Dawn">
@@ -372,6 +382,7 @@ footer{text-align:center;color:var(--foot);font-size:13.5px;padding:0 20px 50px}
       <div class="names script glow" id="h-g"></div>
       <div class="and">weds</div>
       <div class="names script glow" id="h-b"></div>
+      <div class="hands" id="hands" aria-hidden="true"><video id="hv" muted playsinline preload="auto" data-manual></video></div>
       <div class="date" id="h-date"></div>
     </div>
     <div class="scrollcue" id="cue" aria-hidden="true"><span>Scroll to explore</span><i></i><i></i></div>
@@ -448,7 +459,7 @@ footer{text-align:center;color:var(--foot);font-size:13.5px;padding:0 20px 50px}
 <script>
 const { W, esc, icon } = INV, $ = id => document.getElementById(id), names = `${W.groom} & ${W.bride}`;
 const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
-const X = Object.assign({ guestGreeting: true, nameShimmer: true, tapSparkles: true, rollingCountdown: true, heroParallax: true, progressThread: true, musicBars: true, scratchReveal: true, eventViewer: true, fireworks: true, deityArt: true }, W.extras || {});
+const X = Object.assign({ guestGreeting: true, nameShimmer: true, tapSparkles: true, rollingCountdown: true, heroParallax: true, progressThread: true, musicBars: true, scratchReveal: true, eventViewer: true, fireworks: true, deityArt: true, handsVideo: true }, W.extras || {});
 const REDUCE = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 // gold line-art botanicals
@@ -618,6 +629,9 @@ function burstAt(x, y, n) {
   }
 }
 if (X.scratchReveal) setupScratch();
+// hands clasping under the names: a version keyed onto this theme's background; plays once and holds the clasp
+const handsBox = $("hands"), handsVid = $("hv");
+if (X.handsVideo) handsVid.src = INV.media(`hands-${css("--hands")}.mp4`); else handsBox.remove();
 if (!X.deityArt) document.querySelectorAll(".deity").forEach(d => d.remove());
 
 // ===== feature: cinematic event viewer =====
@@ -684,7 +698,8 @@ function sparks(n) { const C = css("--sparks").split(",").map(s => s.trim());
 $("open").onclick = () => {
   $("doors").classList.add("open"); INV.startMusic(); navigator.vibrate && navigator.vibrate(20);
   gate.currentTime = 0; gate.play().catch(() => {}); sparks(40);
-  setTimeout(() => { $("doors").classList.add("gone"); document.body.style.overflow = ""; layoutStem(); cue.classList.add("show"); thread.hidden = !X.progressThread; }, 2500);
+  setTimeout(() => { $("doors").classList.add("gone"); document.body.style.overflow = ""; layoutStem(); cue.classList.add("show");
+    if (X.handsVideo) setTimeout(() => { handsBox.classList.add("on"); handsVid.currentTime = 0; handsVid.play().catch(() => {}); }, 400); thread.hidden = !X.progressThread; }, 2500);
 };
 INV.observe(); INV.music($("music"));
 </script>
