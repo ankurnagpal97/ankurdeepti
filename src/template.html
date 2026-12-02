@@ -97,8 +97,16 @@ h2{font:400 clamp(36px,6vw,58px)/1.1 'Italiana',serif;color:var(--head);margin:1
 .hero .and{font:400 16px 'Italiana';letter-spacing:.45em;color:var(--gold);margin:4px 0}
 .hero .date{font:700 15.5px 'Quicksand';letter-spacing:.14em;margin-top:16px;color:var(--gold2)}
 .hero .date span{font-weight:600}
-@media (min-width:900px){.hero #gate{height:54%;object-position:50% 16%}.hero::after{background:linear-gradient(var(--hero-top),transparent 22%,transparent 30%,var(--hero-mid) 44%,var(--bg) 53%)}
-  .hero .names{font-size:clamp(46px,5vw,74px)}.hero .in-hero{padding-bottom:92px}.hero .hands{width:330px;margin-top:8px}}
+/* laptops & desktops (wide, landscape): Ganesha full-height on the left, names + hands + date on the right */
+@media (min-width:900px) and (min-aspect-ratio:5/4){
+  .hero{flex-direction:row;justify-content:flex-end;align-items:center}
+  .hero #gate{top:0;bottom:0;left:0;width:62%;height:100%;object-position:50% 42%}
+  .hero::after{background:linear-gradient(90deg,transparent 0,transparent 40%,var(--hero-mid) 52%,var(--bg) 59%),linear-gradient(var(--hero-top),transparent 18%)}
+  .hero .in-hero{width:40%;margin-left:auto;padding:0 3vw 0 0}
+  .hero .names{font-size:clamp(56px,5.4vw,100px)}
+  .hero .hands{width:min(30vw,440px);margin-top:14px}
+  .hero .scrollcue{left:auto;right:calc(20% + 1.5vw);transform:translateX(50%)}
+}
 @media (max-width:899px) and (max-height:740px){.hero .names{font-size:clamp(44px,12vw,58px)}.hero .hands{width:min(68vw,280px);margin-top:6px}
   .hero .dev{font-size:14px}.hero .date{margin-top:10px}.hero .in-hero{padding-bottom:104px}}
 
