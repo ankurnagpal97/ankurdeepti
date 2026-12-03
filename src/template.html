@@ -204,8 +204,9 @@ footer{text-align:center;color:var(--foot);font-size:13.5px;padding:0 20px 50px}
 
 /* blessings: groom's side | bride's side */
 .bl-grid{display:grid;grid-template-columns:1fr auto 1fr;gap:20px;align-items:center;max-width:580px;margin:8px auto 0}
-.bl-sep{width:1px;height:48px;background:linear-gradient(transparent,var(--gold),transparent)}
-@media (max-width:600px){.bl-grid{grid-template-columns:1fr;gap:10px}.bl-sep{width:70px;height:1px;margin:0 auto;background:linear-gradient(90deg,transparent,var(--gold),transparent)}}
+.bl-sep{width:1px;align-self:stretch;min-height:48px;background:linear-gradient(transparent,var(--gold),transparent)}
+.bl-gap{height:12px}
+@media (max-width:600px){.bl-grid{grid-template-columns:1fr;gap:10px}.bl-sep{width:70px;height:1px;min-height:0;align-self:center;margin:0 auto;background:linear-gradient(90deg,transparent,var(--gold),transparent)}}
 
 /* scroll cue after the doors open */
 .scrollcue{position:absolute;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:4;display:flex;flex-direction:column;align-items:center;gap:4px;
@@ -431,7 +432,7 @@ $("d-names").innerHTML = `<span>${esc(W.groom)}</span> <span>&amp; ${esc(W.bride
 $("h-g").textContent = $("f-g").textContent = W.groom; $("h-b").textContent = $("f-b").textContent = W.bride;
 $("h-date").innerHTML = `${esc(W.dateLong)}<br><span style="font-size:12.5px;color:var(--muted)">${esc(W.venue.name)} · ${esc(W.venue.city)}</span>`;
 $("wv").src = INV.media("pheras.mp4"); $("wv").poster = INV.media("pheras.jpg");
-$("f-bless").innerHTML = `<div class="bl-grid"><div>${W.blessingsOf.map(esc).join("<br>")}</div><div class="bl-sep"></div><div>${(W.blessingsOfBride || []).map(esc).join("<br>")}</div></div>`;
+$("f-bless").innerHTML = `<div class="bl-grid"><div>${W.blessingsOf.map(esc).join("<br>")}${(W.blessingsOfGroomMaternal || []).length ? `<div class="bl-gap"></div>${W.blessingsOfGroomMaternal.map(esc).join("<br>")}` : ""}</div><div class="bl-sep"></div><div>${(W.blessingsOfBride || []).map(esc).join("<br>")}</div></div>`;
 $("f-gp").textContent = W.groomParents; $("f-bp").textContent = W.brideParents; $("f-invite").textContent = W.invitation;
 $("c-date").textContent = W.dateLong; $("c-meta").textContent = `${W.muhuratLabel} · ${W.venue.name}, ${W.venue.city}`; $("c-note").textContent = W.countdownNote;
 $("cal").innerHTML = icon("calendar") + "Add to calendar"; $("cal").href = INV.gcal(INV.mainEvent());
