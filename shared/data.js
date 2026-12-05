@@ -69,6 +69,7 @@ window.WEDDING = {
   sets: {
     "groom":          { label: "Groom side · 17–19 Jan",   events: ["mehendi", "dj", "janeu", "carnival", "engagement", "baraat", "pheras", "reception"] },
     "groom-wedding":  { label: "Groom side · 18–19 Jan",   events: ["janeu", "carnival", "engagement", "baraat", "pheras", "reception"] },
+    "groom-19":       { label: "Groom side · 19 Jan",      events: ["baraat", "pheras", "reception"] },
     "bride-wedding":  { label: "Bride side · 18–19 Jan",   events: ["janeu", "carnival", "engagement", "baraat", "pheras", "reception"] },
     "bride":          { label: "Bride side · 16–19 Jan",   events: ["prewedding", "mehendi-bride", "janeu", "carnival", "engagement", "baraat", "pheras", "reception"] },
   },

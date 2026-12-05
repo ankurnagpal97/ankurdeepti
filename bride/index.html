@@ -476,6 +476,7 @@ const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).
 const X = Object.assign({ guestGreeting: true, nameShimmer: true, tapSparkles: true, rollingCountdown: true, heroParallax: true, progressThread: true, musicBars: true, scratchReveal: true, eventViewer: true, fireworks: true, deityArt: true, handsVideo: true }, W.extras || {});
 const REDUCE = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const MULTI = W.venueList.length > 1;   // this set uses more than one venue
+const ONE_DAY = new Set(W.events.map(e => e.day)).size === 1;   // e.g. the 19th-only set: no "Day 1" label
 
 // gold line-art botanicals
 const leaf = (x, y, a, s = 1) => `<path class="lf" d="M0 0C${6 * s} ${-7 * s} ${17 * s} ${-7 * s} ${24 * s} 0C${17 * s} ${7 * s} ${6 * s} ${7 * s} 0 0Z" transform="translate(${x} ${y}) rotate(${a})"/>`;
@@ -524,7 +525,7 @@ INV.countdown(t => UNITS.forEach(([key], i) => {
 $("e-note").textContent = W.celebrationsNote;
 let html = "", last = "", dn = 0;
 W.events.forEach(e => {
-  if (e.day !== last) { last = e.day; html += `<div style="text-align:center"><span class="dayl" data-reveal>Day ${++dn} · ${esc(e.day)}</span></div>`; }
+  if (e.day !== last) { last = e.day; html += `<div style="text-align:center"><span class="dayl" data-reveal>${ONE_DAY ? "" : `Day ${++dn} · `}${esc(e.day)}</span></div>`; }
   const m = INV.mediaHTML(e);
   html += `<article class="ev" data-reveal><span class="leafdot"></span>
     <div class="m ${m ? "" : "wc"}" data-ev="${e.id}">${m ? `<span class="zoom">${icon("arrow")}</span>` : ""}${m || `<svg class="blob" viewBox="0 0 100 75" preserveAspectRatio="none"><g filter="url(#wc2)"><ellipse cx="50" cy="38" rx="38" ry="26" fill="${css("--blob")}" opacity=".55"/></g></svg>${icon(e.icon)}`}</div>
