@@ -42,9 +42,9 @@ window.WEDDING = {
   // venue: "luxe" unless stated
   allEvents: [
     // ---- bride side only, at Nakshatra ----
-    { id: "prewedding", name: "Pre-Wedding Reception",   day: "Sat, 16 Jan 2027", time: "8:00 PM onwards",  start: "2027-01-16T20:00:00+05:30", hours: 3.5, video: "prewedding", venue: "nakshatra",
+    { id: "prewedding", name: "Pre-Wedding Reception",   day: "Sat, 16 Jan 2027", time: "7:30 PM onwards",  start: "2027-01-16T19:30:00+05:30", hours: 3.5, video: "prewedding", venue: "nakshatra",
       blurb: "An evening of smiles, music and blessings before the big days." },
-    { id: "mehendi-bride", name: "Mehendi Ceremony",     day: "Sun, 17 Jan 2027", time: "12:00 Noon",       start: "2027-01-17T12:00:00+05:30", hours: 4,   video: "mehendi",    venue: "nakshatra",
+    { id: "mehendi-bride", name: "Mehendi & Lade",       day: "Sun, 17 Jan 2027", time: "5:00 PM onwards",  start: "2027-01-17T17:00:00+05:30", hours: 3,   video: "mehendi",    venue: "nakshatra",
       blurb: "Henna, songs and the first colours of the celebration." },
     // ---- groom side 17th, at Luxe ----
     { id: "mehendi",   name: "Mehendi & Lade",            day: "Sun, 17 Jan 2027", time: "5:00 PM onwards",  start: "2027-01-17T17:00:00+05:30", hours: 3,   video: "mehendi-groom",
@@ -70,8 +70,8 @@ window.WEDDING = {
     "groom":          { label: "Groom side · 17–19 Jan",   events: ["mehendi", "dj", "janeu", "carnival", "engagement", "baraat", "pheras", "reception"] },
     "groom-wedding":  { label: "Groom side · 18–19 Jan",   events: ["janeu", "carnival", "engagement", "baraat", "pheras", "reception"] },
     "groom-19":       { label: "Groom side · 19 Jan",      events: ["baraat", "pheras", "reception"] },
-    "bride-wedding":  { label: "Bride side · 18–19 Jan",   events: ["janeu", "carnival", "engagement", "baraat", "pheras", "reception"] },
-    "bride":          { label: "Bride side · 16–19 Jan",   events: ["prewedding", "mehendi-bride", "janeu", "carnival", "engagement", "baraat", "pheras", "reception"] },
+    "bride-wedding":  { label: "Bride side · 18–19 Jan",   events: ["carnival", "engagement", "baraat", "pheras", "reception"] },
+    "bride":          { label: "Bride side · 16–19 Jan",   events: ["prewedding", "mehendi-bride", "carnival", "engagement", "baraat", "pheras", "reception"] },
   },
 
   reception: {

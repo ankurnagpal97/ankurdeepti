@@ -482,7 +482,7 @@ addEventListener("scroll", drawStem, { passive: true }); addEventListener("resiz
 const dayNums = evs => { const d = [...new Set(evs.map(e => new Date(e.start).getDate()))]; return d.length > 1 ? d.slice(0, -1).join(", ") + " & " + d[d.length - 1] : d[0]; };
 $("venues").innerHTML = W.venueList.map((v, i) => {
   const evs = W.events.filter(e => e.venue === v.key);
-  const forLine = MULTI ? `<p class="vfor">${evs.map(e => esc(e.name)).join(" · ")}<br><b>${dayNums(evs)} January 2027</b></p>` : "";
+  const forLine = MULTI ? `<p class="vfor">${evs.length > 3 ? "The wedding celebrations" : evs.map(e => esc(e.name)).join(" · ")}<br><b>${dayNums(evs)} January 2027</b></p>` : "";
   return `<div class="venue${i % 2 ? " flip" : ""}"><div class="mapc" data-reveal><iframe loading="lazy" title="Map to ${esc(v.name)}" referrerpolicy="no-referrer-when-downgrade" src="${INV.mapEmbed(v)}"></iframe></div>
     <div data-reveal="2">${i === 0 ? '<div class="cap">Find your way to us</div>' : ""}<h3>${esc(v.name)}</h3>${forLine}<p class="lead" style="margin:0 0 22px">${esc(v.address)}</p>
     <div class="actions"><a class="btn solid" target="_blank" rel="noopener" href="${INV.mapsUrl(v)}">${icon("pin")}Directions</a><button class="btn" data-copy="${i}">${icon("copy")}Copy address</button></div></div></div>`;
