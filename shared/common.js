@@ -33,13 +33,14 @@
     `<video class="${cls}" src="${media(name + ".mp4")}" poster="${media(name + ".jpg")}" muted loop playsinline preload="metadata" ${attrs}></video>`;
 
   // ---------- dates, calendar, maps ----------
+  const venueOf = ev => (W.venues && W.venues[ev && ev.venue]) || W.venue;
   const pad = n => String(n).padStart(2, "0");
   const utcStamp = d => `${d.getUTCFullYear()}${pad(d.getUTCMonth() + 1)}${pad(d.getUTCDate())}T${pad(d.getUTCHours())}${pad(d.getUTCMinutes())}00Z`;
   function gcal(ev) {
     const s = new Date(ev.start), e = new Date(s.getTime() + (ev.hours || 3) * 3600e3);
     const p = new URLSearchParams({ action: "TEMPLATE", text: `${ev.name} · ${W.groom} & ${W.bride}`,
       dates: `${utcStamp(s)}/${utcStamp(e)}`, details: `${ev.blurb || ""}\n${W.groom} & ${W.bride}'s wedding celebrations`,
-      location: `${W.venue.name}, ${W.venue.address}` });
+      location: `${venueOf(ev).name}, ${venueOf(ev).address}` });
     return `https://calendar.google.com/calendar/render?${p}`;
   }
   const mainEvent = () => W.events.find(e => e.main) || W.events[W.events.length - 1];
@@ -48,7 +49,7 @@
     W.events.forEach(ev => {
       const s = new Date(ev.start), e = new Date(s.getTime() + (ev.hours || 3) * 3600e3);
       lines.push("BEGIN:VEVENT", `UID:${ev.id}-2027@ankur-deepti`, `DTSTAMP:${utcStamp(new Date())}`, `DTSTART:${utcStamp(s)}`,
-        `DTEND:${utcStamp(e)}`, `SUMMARY:${ev.name} · ${W.groom} & ${W.bride}`, `LOCATION:${W.venue.name}\\, ${W.venue.city}`,
+        `DTEND:${utcStamp(e)}`, `SUMMARY:${ev.name} · ${W.groom} & ${W.bride}`, `LOCATION:${venueOf(ev).name.replace(/,/g, "\\,")}\\, ${venueOf(ev).city}`,
         `DESCRIPTION:${(ev.blurb || "").replace(/,/g, "\\,")}`, "END:VEVENT");
     });
     lines.push("END:VCALENDAR");
@@ -57,8 +58,8 @@
     a.download = "Ankur-Deepti-Wedding.ics";
     a.click();
   }
-  const mapsUrl = () => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(W.venue.mapsQuery)}`;
-  const mapEmbed = () => `https://www.google.com/maps?q=${encodeURIComponent(W.venue.mapsQuery)}&output=embed`;
+  const mapsUrl = (v = W.venue) => v.mapsUrl || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(v.mapsQuery)}`;
+  const mapEmbed = (v = W.venue) => `https://www.google.com/maps?q=${encodeURIComponent(v.mapsQuery)}&output=embed`;
 
   // ---------- countdown ----------
   function countdown(render) {
@@ -81,8 +82,8 @@
     t.textContent = msg; t.classList.add("show");
     clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove("show"), 2200);
   }
-  async function copyAddress() {
-    const text = `${W.venue.name}, ${W.venue.address}`;
+  async function copyAddress(v = W.venue) {
+    const text = `${v.name}, ${v.address}`;
     try { await navigator.clipboard.writeText(text); toast("Address copied"); }
     catch (e) { prompt("Copy the address:", text); }
   }
@@ -193,6 +194,6 @@
     });
   }
 
-  window.INV = { W, esc, icon, mediaHTML, video, media, gcal, mainEvent, downloadICS, mapsUrl, mapEmbed,
+  window.INV = { W, esc, icon, mediaHTML, video, media, gcal, venueOf, mainEvent, downloadICS, mapsUrl, mapEmbed,
     countdown, toast, copyAddress, share, observe, music, rsvpForm, startMusic: () => {} };
 })();

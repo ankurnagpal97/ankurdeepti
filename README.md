@@ -1,17 +1,24 @@
 # Ankur & Deepti · Wedding Invitation
 
-The Midnight Garden invitation (palace doors opening on the Ganesha gate, a floral wreath, a vine of events)
-in two colour schemes, sharing one set of details, one RSVP sheet and one music track.
+Four invitation sets, one per guest list. Each shows only its own events, venues and RSVP options.
 
-| Path | Colour scheme |
-|---|---|
-| `/` | Chooser: pick a version |
-| `/1/` | Midnight Sapphire: indigo night, gold, rose |
-| `/2/` | Ivory Dawn: ivory and champagne, gold, plum (light) |
+| Link | Who it's for | Events |
+|---|---|---|
+| `https://ankurdeepti.com/` (same as `/groom/`) | Groom side, all events | 17th (Mehendi & Lade, DJ & Pajama Party), 18th, 19th |
+| `https://ankurdeepti.com/groom-wedding/` | Groom side, wedding only | 18th & 19th |
+| `https://ankurdeepti.com/bride-wedding/` | Bride side, wedding only | 18th & 19th |
+| `https://ankurdeepti.com/bride/` | Bride side, all events | 16th Pre-Wedding Reception & 17th Mehendi at Nakshatra Celebration & Resorts (Hinganghat), then 18th & 19th |
 
-## Change the layout or colours
-The pages are generated: edit **`src/template.html`** (layout, shared by all four) or **`src/themes.py`** (colours),
-then run `python3 src/build.py`. Don't edit `1/`–`4/` directly; the next build overwrites them.
+Main links use **Midnight Sapphire**. Every set is also published in **Ivory Dawn** under `/ivory/…`
+(e.g. `https://ankurdeepti.com/ivory/bride/`). To make Ivory Dawn the main theme, swap the two theme names at the top of `src/build.py`.
+
+Each RSVP row in the Google Sheet records which set the guest used (the "Design" column).
+Add `?to=Name` to any link for a personal greeting, e.g. `https://ankurdeepti.com/bride/?to=Sharma%20Family`.
+
+## Change the layout, events or sets
+- Events, venues and which set shows which events: **`shared/data.js`** (`allEvents`, `venues`, `sets`).
+- Layout: **`src/template.html`**; colours: **`src/themes.py`**. Then run `python3 src/build.py`.
+  Don't edit the generated `index.html` pages directly; the next build overwrites them.
 
 ## Edit details
 Everything (names, families, events, times, venue, closing) is in **`shared/data.js`**. Change it once and all five designs update.
