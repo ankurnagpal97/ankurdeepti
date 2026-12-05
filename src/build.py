@@ -14,6 +14,7 @@ all in the chosen colour theme. Edit the layout once in the template; every set 
 Every set also exists in the alternate theme under /ivory/… (e.g. /ivory/bride/).
 Old links (/1/, /3/, /4/) redirect to the home page and /2/ to /ivory/, keeping any ?to= greeting.
 """
+import hashlib
 import os
 import re
 import sys
@@ -52,8 +53,17 @@ def themed_template(tpl, name):
                .replace("{{EVENTS_TITLE}}", theme["events_title"]))
 
 
+def version_stamp(tpl):
+    """Add ?v=<content hash> to the shared files, so a browser can never mix a new page with an old cached data file."""
+    for name in ("shared/data.js", "shared/common.js", "shared/base.css"):
+        h = hashlib.md5(open(os.path.join(ROOT, name), "rb").read()).hexdigest()[:8]
+        assert tpl.count("{{BASE}}" + name + '"') == 1, name
+        tpl = tpl.replace("{{BASE}}" + name + '"', "{{BASE}}" + name + "?v=" + h + '"')
+    return tpl
+
+
 def main():
-    tpl = open(os.path.join(ROOT, "src", "template.html")).read()
+    tpl = version_stamp(open(os.path.join(ROOT, "src", "template.html")).read())
     for theme, prefix in ((THEME, ""), (ALT_THEME, ALT_PREFIX)):
         themed = themed_template(tpl, theme)
         for path, set_id, label in PAGES:
