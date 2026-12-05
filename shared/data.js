@@ -66,12 +66,13 @@ window.WEDDING = {
   ],
 
   // Which events each invitation set shows (and offers in its RSVP). The page says which set it is.
+  // Optional per set: regards (closing sign-off) and blessingsOrder (bride / groom / groomMaternal).
   sets: {
     "groom":          { label: "Groom side · 17–19 Jan",   events: ["mehendi", "dj", "janeu", "carnival", "engagement", "baraat", "pheras", "reception"] },
     "groom-wedding":  { label: "Groom side · 18–19 Jan",   events: ["janeu", "carnival", "engagement", "baraat", "pheras", "reception"] },
     "groom-19":       { label: "Groom side · 19 Jan",      events: ["baraat", "pheras", "reception"] },
-    "bride-wedding":  { label: "Bride side · 18–19 Jan",   events: ["carnival", "engagement", "baraat", "pheras", "reception"] },
-    "bride":          { label: "Bride side · 16–19 Jan",   events: ["prewedding", "mehendi-bride", "carnival", "engagement", "baraat", "pheras", "reception"] },
+    "bride-wedding":  { label: "Bride side · 18–19 Jan",   regards: "Arya, Nagpal & Jeswani Family", blessingsOrder: ["bride", "groom", "groomMaternal"], events: ["carnival", "engagement", "baraat", "pheras", "reception"] },
+    "bride":          { label: "Bride side · 16–19 Jan",   regards: "Arya, Nagpal & Jeswani Family", blessingsOrder: ["bride", "groom", "groomMaternal"], events: ["prewedding", "mehendi-bride", "carnival", "engagement", "baraat", "pheras", "reception"] },
   },
 
   reception: {
@@ -113,7 +114,11 @@ window.WEDDING = {
 // ---- pick this page's set: its events, venues and the "N beautiful days" line ----
 (function () {
   const W = window.WEDDING, set = W.sets[window.INVITE_SET] ? window.INVITE_SET : "groom";
-  W.set = set; W.setLabel = W.sets[set].label;
+  const S = W.sets[set];
+  W.set = set; W.setLabel = S.label;
+  if (S.regards) W.closing.regards = S.regards;
+  const groups = { groom: W.blessingsOf, groomMaternal: W.blessingsOfGroomMaternal, bride: W.blessingsOfBride };
+  W.blessingGroups = (S.blessingsOrder || ["groom", "groomMaternal", "bride"]).map(k => groups[k]).filter(g => g && g.length);
   W.venues.luxe = W.venue;
   const byId = Object.fromEntries(W.allEvents.map(e => [e.id, e]));
   W.events = W.sets[set].events.map(id => byId[id]).filter(Boolean)
