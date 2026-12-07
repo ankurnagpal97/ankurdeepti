@@ -468,7 +468,7 @@ footer{text-align:center;color:var(--foot);font-size:13.5px;padding:0 20px 50px}
 <canvas id="fw" aria-hidden="true" hidden></canvas>
 
 <script>window.INVITE_BASE = "../"; window.INVITE_SET = "groom-19";</script>
-<script src="../shared/data.js?v=80f114b7"></script>
+<script src="../shared/data.js?v=90db750f"></script>
 <script src="../shared/common.js?v=319f0079"></script>
 <script>
 const { W, esc, icon } = INV, $ = id => document.getElementById(id), names = `${W.groom} & ${W.bride}`;
@@ -476,6 +476,7 @@ const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).
 const X = Object.assign({ guestGreeting: true, nameShimmer: true, tapSparkles: true, rollingCountdown: true, heroParallax: true, progressThread: true, musicBars: true, scratchReveal: true, eventViewer: true, fireworks: true, deityArt: true, handsVideo: true }, W.extras || {});
 const REDUCE = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const MULTI = W.venueList.length > 1;   // this set uses more than one venue
+const AWAY = e => MULTI || e.venue !== "luxe";   // name the venue on a card when it isn't (only) the main wedding venue
 const ONE_DAY = new Set(W.events.map(e => e.day)).size === 1;   // e.g. the 19th-only set: no "Day 1" label
 
 // gold line-art botanicals
@@ -529,7 +530,7 @@ W.events.forEach(e => {
   const m = INV.mediaHTML(e);
   html += `<article class="ev" data-reveal><span class="leafdot"></span>
     <div class="m ${m ? "" : "wc"}" data-ev="${e.id}">${m ? `<span class="zoom">${icon("arrow")}</span>` : ""}${m || `<svg class="blob" viewBox="0 0 100 75" preserveAspectRatio="none"><g filter="url(#wc2)"><ellipse cx="50" cy="38" rx="38" ry="26" fill="${css("--blob")}" opacity=".55"/></g></svg>${icon(e.icon)}`}</div>
-    <div class="t"><div class="when">${esc(e.day)} · ${esc(e.time)}</div>${MULTI ? `<div class="where">${icon("pin")}${esc(INV.venueOf(e).name)}, ${esc(INV.venueOf(e).city)}</div>` : ""}<h3>${esc(e.name)}</h3>${e.sub ? `<div class="sub">${esc(e.sub)}</div>` : ""}
+    <div class="t"><div class="when">${esc(e.day)} · ${esc(e.time)}</div>${AWAY(e) ? `<div class="where">${icon("pin")}${esc(INV.venueOf(e).name)}, ${esc(INV.venueOf(e).city)}</div>` : ""}<h3>${esc(e.name)}</h3>${e.sub ? `<div class="sub">${esc(e.sub)}</div>` : ""}
     <p>${esc(e.blurb)}</p><a href="${INV.gcal(e)}" target="_blank" rel="noopener">Add to calendar</a></div></article>`;
 });
 $("evs").innerHTML = html;
@@ -548,7 +549,7 @@ addEventListener("scroll", drawStem, { passive: true }); addEventListener("resiz
 const dayNums = evs => { const d = [...new Set(evs.map(e => new Date(e.start).getDate()))]; return d.length > 1 ? d.slice(0, -1).join(", ") + " & " + d[d.length - 1] : d[0]; };
 $("venues").innerHTML = W.venueList.map((v, i) => {
   const evs = W.events.filter(e => e.venue === v.key);
-  const forLine = MULTI ? `<p class="vfor">${evs.length > 3 ? "The wedding celebrations" : evs.map(e => esc(e.name)).join(" · ")}<br><b>${dayNums(evs)} January 2027</b></p>` : "";
+  const forLine = (MULTI || v.key !== "luxe") ? `<p class="vfor">${evs.length > 3 ? "The wedding celebrations" : evs.map(e => esc(e.name)).join(" · ")}<br><b>${dayNums(evs)} January 2027</b></p>` : "";
   return `<div class="venue${i % 2 ? " flip" : ""}"><div class="mapc" data-reveal><iframe loading="lazy" title="Map to ${esc(v.name)}" referrerpolicy="no-referrer-when-downgrade" src="${INV.mapEmbed(v)}"></iframe></div>
     <div data-reveal="2">${i === 0 ? '<div class="cap">Find your way to us</div>' : ""}<h3>${esc(v.name)}</h3>${forLine}<p class="lead" style="margin:0 0 22px">${esc(v.address)}</p>
     <div class="actions"><a class="btn solid" target="_blank" rel="noopener" href="${INV.mapsUrl(v)}">${icon("pin")}Directions</a><button class="btn" data-copy="${i}">${icon("copy")}Copy address</button></div></div></div>`;
@@ -668,7 +669,7 @@ if (X.eventViewer) {
       ? `<video src="${INV.media(e.video + ".mp4")}" poster="${INV.media(e.video + ".jpg")}" muted loop playsinline autoplay data-manual></video>`
       : `<img src="${INV.media(e.image + ".jpg")}" alt="${esc(e.name)}">`;
     const v = $("lb-stage").querySelector("video"); if (v) { v.muted = true; v.play().catch(() => {}); }
-    $("lb-cap").innerHTML = `<div class="w">${esc(e.day)} · ${esc(e.time)}${MULTI ? ` · ${esc(INV.venueOf(e).name)}` : ""}</div><h3>${esc(e.name)}</h3>${e.sub ? `<div class="s">${esc(e.sub)}</div>` : ""}<p>${esc(e.blurb)}</p>`;
+    $("lb-cap").innerHTML = `<div class="w">${esc(e.day)} · ${esc(e.time)}${AWAY(e) ? ` · ${esc(INV.venueOf(e).name)}, ${esc(INV.venueOf(e).city)}` : ""}</div><h3>${esc(e.name)}</h3>${e.sub ? `<div class="s">${esc(e.sub)}</div>` : ""}<p>${esc(e.blurb)}</p>`;
     $("lb-cap").style.animation = "none"; void $("lb-cap").offsetWidth; $("lb-cap").style.animation = "";
     [...$("lb-dots").children].forEach((d, k) => d.classList.toggle("on", k === cur));
   }

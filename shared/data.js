@@ -35,6 +35,13 @@ window.WEDDING = {
       mapsQuery: "HV89+RRF, Hinganghat, Maharashtra 442301",
       mapsUrl: "https://maps.app.goo.gl/ZwQhWzYsKm1awwjV6",
     },
+    kings: {
+      name: "King's Cuisine Restaurant",
+      city: "Vijayawada",
+      address: "King's Cuisine Restaurant, Vijayawada, Andhra Pradesh",
+      mapsQuery: "King's Cuisine Restaurant, Vijayawada",
+      mapsUrl: "https://share.google/KWSCjJV195hHBdyA5",
+    },
   },
 
   // media: a muted looping video (no audio track) or an image, from assets/media/
@@ -63,6 +70,9 @@ window.WEDDING = {
       blurb: "Seven vows around the sacred fire." },
     { id: "reception", name: "Grand Reception",           day: "Tue, 19 Jan 2027", time: "8:30 PM onwards",  start: "2027-01-19T20:30:00+05:30", hours: 3.5, video: "reception",
       blurb: "An evening of love, laughter and beautiful memories." },
+    // ---- after the wedding, in Vijayawada ----
+    { id: "postwedding", name: "Post-Wedding Reception",  day: "Fri, 22 Jan 2027", time: "7:00 PM onwards",  start: "2027-01-22T19:00:00+05:30", hours: 3.5, video: "postwedding", venue: "kings",
+      blurb: "Celebrating our new beginning with family and friends in Vijayawada." },
   ],
 
   // Which events each invitation set shows (and offers in its RSVP). The page says which set it is.
@@ -74,6 +84,8 @@ window.WEDDING = {
     "groom-19":       { label: "Groom side · 19 Jan",      events: ["baraat", "pheras", "reception"] },
     "reception":      { label: "Reception · 19 Jan",        events: ["reception"], focus: "reception", scratchLabel: "Save the evening", scratchHint: "the date & time",
                         note: "An evening of love, laughter and beautiful memories." },
+    "wedding-vijayawada": { label: "18–19 Jan + 22 Jan Vijayawada", events: ["janeu", "carnival", "engagement", "baraat", "pheras", "reception", "postwedding"] },
+    "vijayawada":     { label: "22 Jan · Vijayawada",        events: ["postwedding"], note: "An evening to celebrate with you in Vijayawada." },
     "bride-wedding":  { label: "Bride side · 18–19 Jan",   regards: "Arya & Nagpal Family", blessingsOrder: ["bride", "groom", "groomMaternal"], events: ["carnival", "engagement", "baraat", "pheras", "reception"] },
     "bride":          { label: "Bride side · 16–19 Jan",   regards: "Arya & Nagpal Family", blessingsOrder: ["bride", "groom", "groomMaternal"], events: ["prewedding", "mehendi-bride", "carnival", "engagement", "baraat", "pheras", "reception"] },
   },

@@ -8,6 +8,8 @@ Four invitation sets, one per guest list. Each shows only its own events, venues
 | `https://ankurdeepti.com/groom-wedding/` | Groom side, wedding only | 18th & 19th |
 | `https://ankurdeepti.com/groom-19/` | Groom side, 19th only | Sehra Bandhan & Baraat, Pheras, Grand Reception |
 | `https://ankurdeepti.com/reception/` | Reception only | Grand Reception, 19 Jan, 8:30 PM (countdown & scratch card point at the reception) |
+| `https://ankurdeepti.com/wedding-vijayawada/` | Wedding + Vijayawada | 18th & 19th (Luxe Nimantrana) + Post-Wedding Reception 22 Jan, 7 PM, King's Cuisine Restaurant, Vijayawada |
+| `https://ankurdeepti.com/vijayawada/` | Vijayawada only | Post-Wedding Reception 22 Jan, 7 PM (opening, scratch card & countdown stay on the wedding) |
 | `https://ankurdeepti.com/bride-wedding/` | Bride side, wedding only | 18th & 19th |
 | `https://ankurdeepti.com/bride/` | Bride side, all events | 16th Pre-Wedding Reception & 17th Mehendi at Nakshatra Celebration & Resorts (Hinganghat), then 18th & 19th |
 

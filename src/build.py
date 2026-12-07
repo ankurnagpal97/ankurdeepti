@@ -9,6 +9,8 @@ all in the chosen colour theme. Edit the layout once in the template; every set 
     ankurdeepti.com/groom-wedding/   groom side · 18 & 19 Jan
     ankurdeepti.com/groom-19/        groom side · 19 Jan only
     ankurdeepti.com/reception/       reception only · 19 Jan, 8:30 PM
+    ankurdeepti.com/wedding-vijayawada/  18 & 19 Jan + post-wedding reception 22 Jan, Vijayawada
+    ankurdeepti.com/vijayawada/      post-wedding reception only · 22 Jan, Vijayawada
     ankurdeepti.com/bride-wedding/   bride side · 18 & 19 Jan
     ankurdeepti.com/bride/           bride side · 16, 17 (Nakshatra), 18 & 19 Jan
 
@@ -32,6 +34,8 @@ PAGES = [("",               "groom",          "Groom side · 17–19 Jan"),
          ("groom-wedding",  "groom-wedding",  "Groom side · 18–19 Jan"),
          ("groom-19",       "groom-19",       "Groom side · 19 Jan"),
          ("reception",      "reception",      "Reception · 19 Jan"),
+         ("wedding-vijayawada", "wedding-vijayawada", "18–19 Jan + 22 Jan Vijayawada"),
+         ("vijayawada",     "vijayawada",     "22 Jan · Vijayawada"),
          ("bride-wedding",  "bride-wedding",  "Bride side · 18–19 Jan"),
          ("bride",          "bride",          "Bride side · 16–19 Jan")]
 OLD_LINKS = ["1", "2", "3", "4"]
