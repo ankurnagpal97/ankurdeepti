@@ -423,7 +423,7 @@ footer{text-align:center;color:var(--foot);font-size:13.5px;padding:0 20px 50px}
   <section class="sec">
     <div class="wrap" data-reveal>
       <div class="cap">Counting down to forever</div>
-      <div id="scratchwrap" hidden><div class="scratch" id="scratch"><div class="under"><small>Our muhurat</small><b id="s-date"></b><span id="s-time"></span></div><canvas id="foil" aria-label="Scratch to reveal the date"></canvas></div>
+      <div id="scratchwrap" hidden><div class="scratch" id="scratch"><div class="under"><small id="s-label">Our muhurat</small><b id="s-date"></b><span id="s-time"></span></div><canvas id="foil" aria-label="Scratch to reveal the date"></canvas></div>
         <button class="scratch-hint" id="s-tap" type="button">or tap here to reveal</button></div>
       <h2 id="c-date"></h2><p class="lead dmeta" id="c-meta"></p>
       <div class="count" id="count"></div>
@@ -468,7 +468,7 @@ footer{text-align:center;color:var(--foot);font-size:13.5px;padding:0 20px 50px}
 <canvas id="fw" aria-hidden="true" hidden></canvas>
 
 <script>window.INVITE_BASE = "../"; window.INVITE_SET = "bride-wedding";</script>
-<script src="../shared/data.js?v=6804e7b0"></script>
+<script src="../shared/data.js?v=80f114b7"></script>
 <script src="../shared/common.js?v=319f0079"></script>
 <script>
 const { W, esc, icon } = INV, $ = id => document.getElementById(id), names = `${W.groom} & ${W.bride}`;
@@ -606,7 +606,7 @@ if (X.tapSparkles && !REDUCE) addEventListener("pointerdown", e => {
 // ===== feature: scratch-to-reveal muhurat =====
 function setupScratch() {
   const wrap = $("scratchwrap"), card = $("scratch"), cv = $("foil"), ctx = cv.getContext("2d");
-  $("s-date").textContent = W.dateShort; $("s-time").textContent = W.muhuratLabel.replace(":", " ·").replace(" · ", " · ");
+  $("s-date").textContent = W.dateShort; $("s-label").textContent = W.scratchLabel; $("s-time").textContent = W.muhuratLabel.replace(":", " ·").replace(" · ", " · ");
   wrap.hidden = false; $("c-date").hidden = true; $("c-meta").hidden = true; $("c-meta").textContent = `${W.venue.name}, ${W.venue.city}`;
   let done = false, drawing = false, last = null, moves = 0;
   function paint() {
@@ -619,7 +619,7 @@ function setupScratch() {
     ctx.globalAlpha = .55; for (let i = 0; i < 160; i++) { ctx.fillStyle = Math.random() < .5 ? "#fffbe9" : "#8a6522"; ctx.fillRect(Math.random() * r.width, Math.random() * r.height, 1.2, 1.2); }
     ctx.globalAlpha = 1; ctx.fillStyle = "rgba(60,40,10,.78)"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
     ctx.font = "700 15px Quicksand, sans-serif"; ctx.fillText("✦  SCRATCH TO REVEAL  ✦", r.width / 2, r.height / 2 - 4);
-    ctx.font = "600 12px Quicksand, sans-serif"; ctx.fillStyle = "rgba(60,40,10,.6)"; ctx.fillText("our wedding muhurat", r.width / 2, r.height / 2 + 18);
+    ctx.font = "600 12px Quicksand, sans-serif"; ctx.fillStyle = "rgba(60,40,10,.6)"; ctx.fillText(W.scratchHint, r.width / 2, r.height / 2 + 18);
   }
   function scratchAt(x, y) {
     ctx.globalCompositeOperation = "destination-out"; ctx.lineCap = "round"; ctx.lineWidth = 46;

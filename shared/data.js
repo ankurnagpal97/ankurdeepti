@@ -66,11 +66,14 @@ window.WEDDING = {
   ],
 
   // Which events each invitation set shows (and offers in its RSVP). The page says which set it is.
-  // Optional per set: regards (closing sign-off) and blessingsOrder (bride / groom / groomMaternal).
+  // Optional per set: regards (closing sign-off), blessingsOrder (bride / groom / groomMaternal),
+  // focus (an event id: the countdown and scratch card point at it instead of the pheras), note, scratchLabel, scratchHint.
   sets: {
     "groom":          { label: "Groom side · 17–19 Jan",   events: ["mehendi", "dj", "janeu", "carnival", "engagement", "baraat", "pheras", "reception"] },
     "groom-wedding":  { label: "Groom side · 18–19 Jan",   events: ["janeu", "carnival", "engagement", "baraat", "pheras", "reception"] },
     "groom-19":       { label: "Groom side · 19 Jan",      events: ["baraat", "pheras", "reception"] },
+    "reception":      { label: "Reception · 19 Jan",        events: ["reception"], focus: "reception", scratchLabel: "Save the evening", scratchHint: "the date & time",
+                        note: "An evening of love, laughter and beautiful memories." },
     "bride-wedding":  { label: "Bride side · 18–19 Jan",   regards: "Arya & Nagpal Family", blessingsOrder: ["bride", "groom", "groomMaternal"], events: ["carnival", "engagement", "baraat", "pheras", "reception"] },
     "bride":          { label: "Bride side · 16–19 Jan",   regards: "Arya & Nagpal Family", blessingsOrder: ["bride", "groom", "groomMaternal"], events: ["prewedding", "mehendi-bride", "carnival", "engagement", "baraat", "pheras", "reception"] },
   },
@@ -127,4 +130,10 @@ window.WEDDING = {
   const days = new Set(W.events.map(e => e.day)).size;
   W.celebrationsNote = `${["One", "Two", "Three", "Four", "Five"][days - 1] || days} beautiful ${days === 1 ? "day" : "days"}, countless memories.`;
   W.venueList = [...new Set(W.events.map(e => e.venue))].map(k => Object.assign({ key: k }, W.venues[k]));
+  if (S.note) W.celebrationsNote = S.note;
+  W.scratchLabel = S.scratchLabel || "Our muhurat"; W.scratchHint = S.scratchHint || "our wedding muhurat";
+  if (S.focus && byId[S.focus]) {                       // e.g. reception-only: count down to the reception, not the pheras
+    const fe = byId[S.focus];
+    W.muhurat = fe.start; W.muhuratLabel = `${fe.name.replace(/^Grand /, "")}: ${fe.time}`;
+  }
 })();
