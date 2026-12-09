@@ -269,7 +269,7 @@ footer{text-align:center;color:var(--foot);font-size:13.5px;padding:0 20px 50px}
 @keyframes fall{to{transform:translate(var(--dx),110vh) rotate(var(--r))}}
 
 /* blessings: groom's side | bride's side */
-.bl-grid{display:grid;grid-template-columns:repeat(5,auto);justify-content:center;gap:22px;align-items:start;margin:10px auto 0}
+.bl-grid{display:grid;grid-template-columns:repeat(var(--n,5),auto);justify-content:center;gap:22px;align-items:start;margin:10px auto 0}
 .bl-g{line-height:1.7;white-space:nowrap}
 .bl-sep{width:1px;align-self:stretch;min-height:44px;background:linear-gradient(transparent,var(--gold),transparent)}
 @media (min-width:900px){.card{max-width:900px}}
@@ -468,7 +468,7 @@ footer{text-align:center;color:var(--foot);font-size:13.5px;padding:0 20px 50px}
 <canvas id="fw" aria-hidden="true" hidden></canvas>
 
 <script>window.INVITE_BASE = "../../"; window.INVITE_SET = "bride";</script>
-<script src="../../shared/data.js?v=90db750f"></script>
+<script src="../../shared/data.js?v=ff6a84fe"></script>
 <script src="../../shared/common.js?v=319f0079"></script>
 <script>
 const { W, esc, icon } = INV, $ = id => document.getElementById(id), names = `${W.groom} & ${W.bride}`;
@@ -506,7 +506,7 @@ $("d-names").innerHTML = `<span>${esc(W.groom)}</span> <span>&amp; ${esc(W.bride
 $("h-g").textContent = $("f-g").textContent = W.groom; $("h-b").textContent = $("f-b").textContent = W.bride;
 $("h-date").innerHTML = `${esc(W.dateLong)}<br><span style="font-size:12.5px;color:var(--muted)">${esc(W.venue.name)} · ${esc(W.venue.city)}</span>`;
 $("wv").src = INV.media("pheras.mp4"); $("wv").poster = INV.media("pheras.jpg");
-$("f-bless").innerHTML = `<div class="bl-grid">${W.blessingGroups
+$("f-bless").innerHTML = `<div class="bl-grid" style="--n:${W.blessingGroups.length * 2 - 1}">${W.blessingGroups
   .map(g => `<div class="bl-g">${g.map(esc).join("<br>")}</div>`).join('<div class="bl-sep"></div>')}</div>`;
 $("f-gp").textContent = W.groomParents; $("f-bp").textContent = W.brideParents; $("f-invite").textContent = W.invitation;
 $("c-date").textContent = W.dateLong; $("c-meta").textContent = `${W.muhuratLabel} · ${W.venue.name}, ${W.venue.city}`; $("c-note").textContent = W.countdownNote;

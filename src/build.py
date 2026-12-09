@@ -39,7 +39,7 @@ PAGES = [("",               "groom",          "Groom side · 17–19 Jan"),
          ("bride-wedding",  "bride-wedding",  "Bride side · 18–19 Jan"),
          ("bride",          "bride",          "Bride side · 16–19 Jan")]
 OLD_LINKS = ["1", "2", "3", "4"]
-PER_ELEMENT_VARS = ("--s", "--t", "--d", "--x", "--len", "--dx", "--r", "--tx", "--ty")
+PER_ELEMENT_VARS = ("--n", "--s", "--t", "--d", "--x", "--len", "--dx", "--r", "--tx", "--ty")
 
 REDIRECT = """<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Ankur &amp; Deepti · Wedding Invitation</title>
 <meta http-equiv="refresh" content="0; url={to}"><link rel="canonical" href="https://ankurdeepti.com{to}">

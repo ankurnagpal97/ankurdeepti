@@ -5,7 +5,7 @@ window.WEDDING = {
   bride: "Deepti",
   invocation: "॥ श्री गणेशाय नमः ॥",
   blessingsOf: ["Late Shri Hukmatlal Nagpal", "Late Smt. Nirmala Devi Nagpal"],          // groom's grandparents
-  blessingsOfGroomMaternal: ["Shri Ramesh Jeswani", "Smt. Jyoti Jeswani"],                 // groom's mother's parents
+  blessingsOfGroomMaternal: [],                                                         // groom's mother's parents (removed 9 Dec; add names back here to show them)
   blessingsOfBride: ["Late Shri Jaswant Singh Arya", "Smt. Indira Arya"],                       // bride's grandparents
   groomParents: "Son of Shri Arjun Nagpal & Smt. Monica Nagpal",
   brideParents: "Daughter of Shri Dinesh Arya & Smt. Harsha Arya",
